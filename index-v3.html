@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phật Đảnh Bảo Vương Trust &amp; Charity — A Quiet Chronicle of Direct Relief</title>
+  <meta name="description" content="A full-screen editorial chronicle of Phật Đảnh Bảo Vương Trust &amp; Charity in Lương Sơn, Nha Trang, Vietnam — five pathways of direct medical care, rural scholarship, vegetarian hospitality, and seasonal relief.">
+  <meta name="theme-color" content="#f5f1e8">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tokens-v3.css">
+  <link rel="stylesheet" href="styles-v3.css">
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to chronicle</a>
+
+  <!-- Scroll-driven reading progress thread -->
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- N9 Edge-Aligned Minimal Navigation: Wordmark hard-left, single primary CTA hard-right -->
+  <header class="nav-edge" data-header>
+    <a class="wordmark" href="#top" aria-label="Phật Đảnh Bảo Vương Trust and Charity, return to top">
+      <svg class="wordmark__emblem" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.25"/>
+        <path d="M16 6 C18.8 11 19.8 15 16 22 C12.2 15 13.2 11 16 6 Z" fill="none" stroke="currentColor" stroke-width="1.25"/>
+        <path d="M16 22 C11 19.5 8 16 7.5 11.5 C11.5 13.2 14 16 16 22 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M16 22 C21 19.5 24 16 24.5 11.5 C20.5 13.2 18 16 16 22 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="10" y1="24.5" x2="22" y2="24.5" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+      <span class="wordmark__name" lang="vi">Phật Đảnh Bảo Vương</span>
+    </a>
+
+    <button
+      class="btn btn--accent"
+      type="button"
+      command="show-modal"
+      commandfor="donate-dialog"
+      data-open-donate
+    >
+      Support a program
+    </button>
+  </header>
+
+  <!-- Quiet Chapter Progress Rail (desktop >= 60rem) -->
+  <nav class="chapter-rail" aria-label="Story chapters" data-chapter-rail>
+    <a class="chapter-rail__dot" href="#opening" data-rail-target="opening" aria-label="Chapter 1: Opening" aria-current="true">
+      <span class="chapter-rail__tick" aria-hidden="true"></span>
+      <span class="chapter-rail__label">Opening</span>
+    </a>
+    <a class="chapter-rail__dot" href="#vow" data-rail-target="vow" aria-label="Chapter 2: The Vow">
+      <span class="chapter-rail__tick" aria-hidden="true"></span>
+      <span class="chapter-rail__label">The Vow</span>
+    </a>
+    <a class="chapter-rail__dot" href="#pathway-1" data-rail-target="pathway-1" aria-label="Chapter 3: Sanctuary Care">
+      <span class="chapter-rail__tick" aria-hidden="true"></span>
+      <span class="chapter-rail__label">I · Care</span>
+    </a>
+    <a class="chapter-rail__dot" href="#pathway-2" data-rail-target="pathway-2" aria-label="Chapter 4: Rural Scholars">
+      <span class="chapter-rail__tick" aria-hidden="true"></span>
+      <span class="chapter-rail__label">II · Scholars</span>
+    </a>
+    <a class="chapter-rail__dot" href="#pathway-3" data-rail-target="pathway-3" aria-label="Chapter 5: Highland Relief">
+      <span class="chapter-rail__tick" aria-hidden="true"></span>
+      <span class="chapter-rail__label">III · Relief</span>
+    </a>
+    <a class="chapter-rail__dot" href="#pathway-4" data-rail-target="pathway-4" aria-label="Chapter 6: Kitchen and Water">
+      <span class="chapter-rail__tick" aria-hidden="true"></span>
+      <span class="chapter-rail__label">IV–V · Community</span>
+    </a>
+    <a class="chapter-rail__dot" href="#charter" data-rail-target="charter" aria-label="Chapter 7: Charter">
+      <span class="chapter-rail__tick" aria-hidden="true"></span>
+      <span class="chapter-rail__label">Charter</span>
+    </a>
+    <a class="chapter-rail__dot" href="#ledger" data-rail-target="ledger" aria-label="Chapter 8: Public Record">
+      <span class="chapter-rail__tick" aria-hidden="true"></span>
+      <span class="chapter-rail__label">Public Record</span>
+    </a>
+    <a class="chapter-rail__dot" href="#participate" data-rail-target="participate" aria-label="Chapter 9: Participate">
+      <span class="chapter-rail__tick" aria-hidden="true"></span>
+      <span class="chapter-rail__label">Participate</span>
+    </a>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <article class="chronicle">
+
+      <!-- Screen 01: Opening — H5 Letter Opening + Sanctuary Plate -->
+      <section id="opening" class="story-screen story-screen--paper" data-screen aria-labelledby="story-title">
+        <div class="screen-frame screen-frame--split">
+          <div class="screen-copy">
+            <p class="opening-dateline" data-anim="rise" style="--step: 0">
+              <span>Lương Sơn, Nha Trang</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="folio-stamp">Before dawn</span>
+            </p>
+
+            <h1 id="story-title" class="chronicle__title" data-anim="rise" style="--step: 1">
+              Quiet hands along the coast.
+            </h1>
+
+            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+
+            <p class="chronicle__lede" data-anim="rise" style="--step: 2">
+              On the mountain veranda in Vĩnh Lương, the work begins before traffic reaches the coastal road. Woven baskets of rice are weighed by hand, cotton blankets are folded into linen parcels, and household names are written in ink.
+            </p>
+
+            <div class="screen-actions" data-anim="rise" style="--step: 3">
+              <button
+                class="btn btn--accent"
+                type="button"
+                command="show-modal"
+                commandfor="donate-dialog"
+                data-open-donate
+              >
+                Support a program
+              </button>
+              <a class="text-action" href="#vow">Begin the story &darr;</a>
+            </div>
+          </div>
+
+          <figure class="story-plate" data-anim="plate" style="--step: 2">
+            <img
+              src="assets/hero-sanctuary.jpg"
+              alt="Monastics preparing woven baskets of rice and wrapped care parcels on wooden tables beside a stone lotus basin at the mountain sanctuary"
+              width="1376"
+              height="768"
+              fetchpriority="high"
+            >
+            <figcaption class="story-plate__caption">
+              <span>Morning parcel preparation along the timber veranda, Vĩnh Lương.</span>
+              <span class="folio-stamp">Plate 01</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Screen 02: The Vow — Meditative Editorial Interlude -->
+      <section id="vow" class="story-screen story-screen--linen" data-screen aria-labelledby="vow-heading">
+        <div class="screen-frame screen-frame--prose">
+          <p class="folio-stamp" data-anim="rise" style="--step: 0">The Vow</p>
+
+          <h2 id="vow-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+            Why stillness comes before relief
+          </h2>
+
+          <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+
+          <p class="chronicle__prose chronicle__prose--lead" data-anim="rise" style="--step: 2">
+            Phật Đảnh Bảo Vương Trust &amp; Charity was formed around a single monastic conviction: compassion should travel the shortest possible distance between an offering and the household that needs it.
+          </p>
+
+          <p class="chronicle__prose" data-anim="rise" style="--step: 3">
+            In Central Vietnam, hardship rarely arrives loudly. It settles into the quiet weeks after a hospital discharge, the weeks before a school term when a family cannot spare the price of notebooks, or the autumn evenings when rain closes mountain footpaths. Before distributing a single parcel, our stewards <em>listen</em>&mdash;speaking with hamlet elders, clinics, and teachers so every gift arrives with dignity intact.
+          </p>
+
+          <div class="screen-actions" data-anim="rise" style="--step: 4">
+            <a class="text-action" href="#pathway-1">Continue to the five pathways &darr;</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 03: Sample Program I — Sanctuary Care & Medical Assistance -->
+      <section id="pathway-1" class="story-screen story-screen--paper" data-screen aria-labelledby="p1-heading">
+        <div class="screen-frame screen-frame--split">
+          <div class="screen-copy">
+            <p class="pathway-index" data-anim="rise" style="--step: 0">I</p>
+            <h2 id="p1-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+              Sanctuary Care &amp; Medical Assistance
+            </h2>
+            <p class="pathway-scope" data-anim="rise" style="--step: 1">
+              Ongoing &middot; Khánh Hòa &amp; Central Coast
+            </p>
+            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+            <p class="chronicle__prose" data-anim="rise" style="--step: 2">
+              Solitary elders and working households facing sudden hospital expenses receive direct medical stipends, folded cotton blankets, herbal teas, and monthly rice provisions packed on the monastery veranda and carried directly to their doors.
+            </p>
+            <div class="screen-actions" data-anim="rise" style="--step: 3">
+              <button
+                class="cta-chip"
+                type="button"
+                command="show-modal"
+                commandfor="donate-dialog"
+                data-open-donate
+                data-program="Sanctuary Care &amp; Medical Assistance"
+              >
+                Support this program &rarr;
+              </button>
+              <a class="text-action" href="#pathway-2">Next pathway &darr;</a>
+            </div>
+          </div>
+
+          <figure class="story-plate" data-anim="plate" style="--step: 2">
+            <img
+              src="assets/program-compassion-care.jpg"
+              alt="Woven bamboo trays holding folded cotton blankets, linen care parcels, herbal tea bundles, and fresh fruit arranged inside a timber pavilion"
+              width="1200"
+              height="896"
+              loading="lazy"
+            >
+            <figcaption class="story-plate__caption">
+              <span>Linen-wrapped staples, cotton blankets, and herbal infusions for elder visits.</span>
+              <span class="folio-stamp">Plate 02</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Screen 04: Sample Program II — Rural Scholars & Study Verandas -->
+      <section id="pathway-2" class="story-screen story-screen--linen" data-screen aria-labelledby="p2-heading">
+        <div class="screen-frame screen-frame--split screen-frame--reverse">
+          <figure class="story-plate" data-anim="plate" style="--step: 1">
+            <img
+              src="assets/program-scholars.jpg"
+              alt="Sunlit wooden study veranda with red-lacquered timber pillars, rolled bamboo blinds, stacked notebooks, pencils, and woven satchels overlooking highland hills"
+              width="1200"
+              height="896"
+              loading="lazy"
+            >
+            <figcaption class="story-plate__caption">
+              <span>Term study satchels and blank notebooks assembled ahead of opening bell.</span>
+              <span class="folio-stamp">Plate 03</span>
+            </figcaption>
+          </figure>
+
+          <div class="screen-copy">
+            <p class="pathway-index" data-anim="rise" style="--step: 0">II</p>
+            <h2 id="p2-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+              Rural Scholars &amp; Study Verandas
+            </h2>
+            <p class="pathway-scope" data-anim="rise" style="--step: 1">
+              Academic Year &middot; Rural &amp; Highland Youth
+            </p>
+            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+            <p class="chronicle__prose" data-anim="rise" style="--step: 2">
+              A child should never leave school over the price of paper or a bicycle chain. Before each term opens, the Trust coordinates with primary and middle-school teachers to equip orphaned pupils and children from remote farming hamlets with notebooks, uniforms, bicycles, and quiet tuition support.
+            </p>
+            <div class="screen-actions" data-anim="rise" style="--step: 3">
+              <button
+                class="cta-chip"
+                type="button"
+                command="show-modal"
+                commandfor="donate-dialog"
+                data-open-donate
+                data-program="Rural Scholars &amp; Study Verandas"
+              >
+                Support this program &rarr;
+              </button>
+              <a class="text-action" href="#pathway-3">Next pathway &darr;</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 05: Sample Program III — Emergency Storm & Highland Relief -->
+      <section id="pathway-3" class="story-screen story-screen--paper" data-screen aria-labelledby="p3-heading">
+        <div class="screen-frame screen-frame--split">
+          <div class="screen-copy">
+            <p class="pathway-index" data-anim="rise" style="--step: 0">III</p>
+            <h2 id="p3-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+              Emergency Storm &amp; Highland Relief
+            </h2>
+            <p class="pathway-scope" data-anim="rise" style="--step: 1">
+              Seasonal Response &middot; Central Highlands
+            </p>
+            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+            <p class="chronicle__prose" data-anim="rise" style="--step: 2">
+              When autumn typhoons and highland rains cut off mountain roads, volunteer convoys depart directly from Lương Sơn carrying dry grain, potable water, waterproof shelter sheeting, and immediate household recovery grants&mdash;documented step by step on the Trust&rsquo;s public channel.
+            </p>
+            <div class="screen-actions" data-anim="rise" style="--step: 3">
+              <button
+                class="cta-chip"
+                type="button"
+                command="show-modal"
+                commandfor="donate-dialog"
+                data-open-donate
+                data-program="Emergency Storm &amp; Highland Relief"
+              >
+                Support this program &rarr;
+              </button>
+              <a class="text-action" href="#pathway-4">Next pathways &darr;</a>
+            </div>
+          </div>
+
+          <figure class="story-plate" data-anim="plate" style="--step: 2">
+            <svg class="relief-diagram" viewBox="0 0 640 360" role="img" aria-label="Four-stage direct relief route from Lương Sơn Sanctuary through packing and volunteer convoy to commune hand-off">
+              <rect x="0" y="0" width="640" height="360" class="diagram__bg"/>
+              <path d="M 28 286 Q 165 212 310 250 T 612 192" fill="none" class="diagram__contour"/>
+              <path d="M 28 314 Q 190 245 340 282 T 612 228" fill="none" class="diagram__contour"/>
+              <path d="M 28 338 Q 220 278 368 308 T 612 266" fill="none" class="diagram__contour"/>
+              <path d="M 84 218 C 178 154, 260 156, 322 184 C 384 212, 466 154, 554 114" fill="none" class="diagram__route"/>
+              <g>
+                <circle cx="84" cy="218" r="7" class="diagram__dot--accent"/>
+                <circle cx="84" cy="218" r="16" fill="none" class="diagram__ring"/>
+                <text x="84" y="256" text-anchor="middle" class="diagram__label">Lương Sơn</text>
+                <text x="84" y="274" text-anchor="middle" class="diagram__sub">Sanctuary Store</text>
+              </g>
+              <g>
+                <circle cx="242" cy="166" r="5.5" class="diagram__dot"/>
+                <text x="242" y="138" text-anchor="middle" class="diagram__label">Staging</text>
+                <text x="242" y="153" text-anchor="middle" class="diagram__sub">Rice &amp; Water</text>
+              </g>
+              <g>
+                <circle cx="398" cy="186" r="5.5" class="diagram__dot"/>
+                <text x="398" y="220" text-anchor="middle" class="diagram__label">Convoy</text>
+                <text x="398" y="236" text-anchor="middle" class="diagram__sub">Direct Dispatch</text>
+              </g>
+              <g>
+                <circle cx="554" cy="114" r="7" class="diagram__dot--accent"/>
+                <circle cx="554" cy="114" r="16" fill="none" class="diagram__ring"/>
+                <text x="554" y="78" text-anchor="middle" class="diagram__label">Commune Hand-Off</text>
+                <text x="554" y="94" text-anchor="middle" class="diagram__sub">Public Record</text>
+              </g>
+              <line x1="36" y1="48" x2="108" y2="48" class="diagram__hair"/>
+              <text x="36" y="36" class="diagram__kicker">DIRECT RELIEF ARCHITECTURE</text>
+            </svg>
+            <figcaption class="story-plate__caption">
+              <span>Zero intermediary distribution from sanctuary staging to mountain commune hand-off.</span>
+              <span class="folio-stamp">Route 04</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Screen 06: Sample Programs IV & V — Everyday Community Care -->
+      <section id="pathway-4" class="story-screen story-screen--linen" data-screen aria-labelledby="p45-heading">
+        <div class="screen-frame">
+          <div class="screen-intro">
+            <p class="folio-stamp" data-anim="rise" style="--step: 0">Sample Community Pathways</p>
+            <h2 id="p45-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+              Sustaining daily life between seasons
+            </h2>
+          </div>
+
+          <div class="dual-pathways">
+            <div class="dual-pathway" data-anim="rise" style="--step: 2">
+              <p class="pathway-index">IV</p>
+              <h3 class="pathway-subhead">Community Vegetarian Kitchen</h3>
+              <p class="pathway-scope">Lunar Calendar &middot; Northern Nha Trang &amp; Hospital Wards</p>
+              <span class="story-rule" data-anim="rule" style="--step: 3" aria-hidden="true"></span>
+              <p class="chronicle__prose">
+                On the first and fifteenth days of each lunar month, volunteers gather before sunrise in the monastic kitchen to cook fragrant vegetarian meals&mdash;steamed rice, braised tofu, and seasonal greens&mdash;shared freely without forms or questions with hospital caregivers, street vendors, and solitary elders.
+              </p>
+              <div class="screen-actions">
+                <button
+                  class="cta-chip"
+                  type="button"
+                  command="show-modal"
+                  commandfor="donate-dialog"
+                  data-open-donate
+                  data-program="Community Vegetarian Kitchen"
+                >
+                  Support this program &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="dual-pathway dual-pathway--second" data-anim="rise" style="--step: 3">
+              <p class="pathway-index">V</p>
+              <h3 class="pathway-subhead">Clean Water &amp; Home Repair Circle</h3>
+              <p class="pathway-scope">Dry-Season Preparation &middot; Vĩnh Lương &amp; Neighbouring Communes</p>
+              <span class="story-rule" data-anim="rule" style="--step: 4" aria-hidden="true"></span>
+              <p class="chronicle__prose">
+                Before the coastal monsoon returns, local carpenters and benefactors join the sanctuary to patch leaking corrugated roofs, install ceramic drinking-water filters, and replace unsafe wiring for widowed elders and households unable to maintain their dwellings alone.
+              </p>
+              <div class="screen-actions">
+                <button
+                  class="cta-chip"
+                  type="button"
+                  command="show-modal"
+                  commandfor="donate-dialog"
+                  data-open-donate
+                  data-program="Clean Water &amp; Home Repair Circle"
+                >
+                  Support this program &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 07: Charter — T3 Single Huge Quote Room of Stillness -->
+      <section id="charter" class="story-screen story-screen--paper" data-screen aria-labelledby="charter-heading">
+        <div class="proof-room">
+          <h2 id="charter-heading" class="visually-hidden">Charter of compassionate service</h2>
+
+          <p class="folio-stamp" data-anim="rise" style="--step: 0">Founding Charter</p>
+
+          <figure class="proof-room__stage" aria-live="polite" data-anim="rise" style="--step: 1">
+            <blockquote class="proof-room__quote" data-charter-quote>
+              &ldquo;True generosity does not place the giver above the recipient. When we hand over rice, medicine, or a child&rsquo;s schoolbook, we receive the privilege of walking beside our neighbours in dignity.&rdquo;
+            </blockquote>
+            <figcaption class="proof-room__meta">
+              <span class="proof-room__pillar" data-charter-pillar>Principle I &mdash; Dāna (Unconditional Generosity)</span>
+              <span class="proof-room__source" data-charter-source>Founding Stewardship Charter &middot; Phật Đảnh Bảo Vương Trust</span>
+            </figcaption>
+          </figure>
+
+          <div class="proof-room__controls" aria-label="Browse charter principles" data-anim="rise" style="--step: 2">
+            <button type="button" class="btn btn--outline" data-charter-prev aria-label="Previous principle">&larr; Previous</button>
+            <span class="ledger-num tnum" data-charter-counter>01 / 03</span>
+            <button type="button" class="btn btn--outline" data-charter-next aria-label="Next principle">Next &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 08: The Public Record — F3 Honest Stewardship Ledger -->
+      <section id="ledger" class="story-screen story-screen--linen" data-screen aria-labelledby="ledger-heading">
+        <div class="screen-frame screen-frame--prose">
+          <p class="folio-stamp" data-anim="rise" style="--step: 0">Transparency</p>
+          <h2 id="ledger-heading" class="chapter-head" data-anim="rise" style="--step: 1">The public record</h2>
+          <p class="chronicle__prose" data-anim="rise" style="--step: 1">
+            Integrity in charitable stewardship begins with refusing to invent numbers. Verified seasonal totals are published directly from the Trust Council&rsquo;s field logs&mdash;never estimated for appearance.
+          </p>
+
+          <dl class="ledger-strip tnum" data-anim="rise" style="--step: 2">
+            <div class="ledger-strip__cell">
+              <dt class="ledger-strip__label">Direct disbursements</dt>
+              <dd class="ledger-strip__val ledger-num" aria-label="Pending verified figure">&mdash;</dd>
+              <dd class="ledger-strip__note">Pending Trust ledger release</dd>
+            </div>
+            <div class="ledger-strip__cell">
+              <dt class="ledger-strip__label">Households reached</dt>
+              <dd class="ledger-strip__val ledger-num" aria-label="Pending verified figure">&mdash;</dd>
+              <dd class="ledger-strip__note">Verified per relief season</dd>
+            </div>
+            <div class="ledger-strip__cell">
+              <dt class="ledger-strip__label">Scholar kits delivered</dt>
+              <dd class="ledger-strip__val ledger-num" aria-label="Pending verified figure">&mdash;</dd>
+              <dd class="ledger-strip__note">Pending annual count</dd>
+            </div>
+          </dl>
+
+          <div class="table-wrap" data-anim="rise" style="--step: 3">
+            <table class="spec-sheet tnum">
+              <caption class="visually-hidden">Phật Đảnh Bảo Vương Trust governance and verification standards</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Standard</th>
+                  <th scope="col">Commitment</th>
+                  <th scope="col">Verification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Sanctuary base</th>
+                  <td>Suối Ngang, Cát Lợi Hamlet, Vĩnh Lương, Nha Trang, Khánh Hòa</td>
+                  <td class="muted">In-person monastery reception</td>
+                </tr>
+                <tr>
+                  <th scope="row">Official dispatch</th>
+                  <td>Phật Đảnh Bảo Vương Trust &amp; Charity</td>
+                  <td class="muted">facebook.com/PhatDanhBaoVuongTrustandCharity</td>
+                </tr>
+                <tr>
+                  <th scope="row">Field delivery</th>
+                  <td>Hand-delivered by monastics &amp; vetted volunteers</td>
+                  <td class="muted">Commune logs &amp; field photographs</td>
+                </tr>
+                <tr>
+                  <th scope="row">Gift verification</th>
+                  <td>Account details confirmed directly before transfer</td>
+                  <td class="muted">Guards against third-party impersonation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 09: Walk Beside the Sanctuary — Primary Action & Inquiry Note -->
+      <section id="participate" class="story-screen story-screen--paper" data-screen aria-labelledby="participate-heading">
+        <div class="screen-frame screen-frame--split screen-frame--participate">
+          <div class="screen-copy">
+            <p class="folio-stamp" data-anim="rise" style="--step: 0">Participate</p>
+            <h2 id="participate-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+              Walk beside the sanctuary
+            </h2>
+            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+            <p class="chronicle__prose" data-anim="rise" style="--step: 2">
+              Whether you live abroad, volunteer along the central coast, or represent a community partner, every act of generosity begins with a verified conversation. Open our official giving guidance or leave a note for the stewards.
+            </p>
+
+            <div class="screen-actions screen-actions--stack" data-anim="rise" style="--step: 3">
+              <button
+                class="btn btn--accent"
+                type="button"
+                command="show-modal"
+                commandfor="donate-dialog"
+                data-open-donate
+              >
+                Support a program
+              </button>
+              <a
+                class="text-action"
+                href="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read live dispatches on Facebook &#x2197;
+              </a>
+            </div>
+          </div>
+
+          <div class="inquiry-block" aria-labelledby="inquire-heading" data-anim="rise" style="--step: 2">
+            <h3 id="inquire-heading" class="inquiry-block__title">Write to the stewards</h3>
+            <p class="inquiry-block__lede">
+              Request confirmed transfer instructions, join a packing day in Lương Sơn, or nominate a rural student.
+            </p>
+
+            <form class="inquiry-form" novalidate data-inquiry-form>
+              <div class="inquiry-form__row">
+                <div class="field">
+                  <label class="field__label" for="v3-name">Full name</label>
+                  <div class="field__control">
+                    <input
+                      class="input"
+                      id="v3-name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      placeholder="Minh Nguyen"
+                      required
+                      aria-describedby="v3-name-help"
+                    >
+                    <span class="field__glyph" aria-hidden="true"></span>
+                  </div>
+                  <p class="field__helper" id="v3-name-help">Used to address our reply.</p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="v3-email">Email address</label>
+                  <div class="field__control">
+                    <input
+                      class="input"
+                      id="v3-email"
+                      name="email"
+                      type="email"
+                      inputmode="email"
+                      autocomplete="email"
+                      placeholder="name@domain.org"
+                      required
+                      aria-describedby="v3-email-help"
+                    >
+                    <span class="field__glyph" aria-hidden="true"></span>
+                  </div>
+                  <p class="field__helper" id="v3-email-help">Personal reply only&mdash;no mailing lists.</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="v3-program">Pathway of interest</label>
+                <div class="field__control">
+                  <select class="input input--select" id="v3-program" name="topic" required aria-describedby="v3-program-help">
+                    <option value="">Select a pathway</option>
+                    <option value="care">I &mdash; Sanctuary Care &amp; Medical Assistance</option>
+                    <option value="scholars">II &mdash; Rural Scholars &amp; Study Verandas</option>
+                    <option value="relief">III &mdash; Emergency Storm &amp; Highland Relief</option>
+                    <option value="kitchen">IV &mdash; Community Vegetarian Kitchen</option>
+                    <option value="water">V &mdash; Clean Water &amp; Home Repair Circle</option>
+                    <option value="general">General stewardship or institutional partnership</option>
+                  </select>
+                  <span class="field__glyph" aria-hidden="true"></span>
+                </div>
+                <p class="field__helper" id="v3-program-help">Routes your note to the steward coordinating that program.</p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="v3-note">Note (optional)</label>
+                <div class="field__control">
+                  <textarea
+                    class="input input--textarea"
+                    id="v3-note"
+                    name="message"
+                    rows="3"
+                    placeholder="Timing, questions, or how you would like to participate"
+                    aria-describedby="v3-note-help"
+                  ></textarea>
+                </div>
+                <p class="field__helper" id="v3-note-help">Mention your time zone if writing from outside Vietnam.</p>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn--outline" type="submit" data-submit-btn>
+                  <span class="btn__label">Send note to council</span>
+                </button>
+              </div>
+
+              <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Ft6 Letter Close Footer -->
+  <footer class="foot-letter" data-screen>
+    <div class="screen-frame screen-frame--prose">
+      <p class="foot-letter__close" data-anim="rise" style="--step: 0">
+        With quiet gratitude,<br>
+        <span class="foot-letter__sign" lang="vi">&mdash; The Stewardship Council, Phật Đảnh Bảo Vương Trust &amp; Charity</span>
+      </p>
+
+      <p class="foot-letter__place" data-anim="rise" style="--step: 1">
+        Suối Ngang, Cát Lợi Hamlet, Vĩnh Lương, Nha Trang, Khánh Hòa, Vietnam
+      </p>
+
+      <p class="foot-letter__ps" data-anim="rise" style="--step: 1">
+        P.S. &mdash; Direct verification protects every offering. Always confirm transfer instructions through our
+        <a
+          class="foot__inline-link"
+          href="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity"
+          target="_blank"
+          rel="noopener noreferrer"
+        >official Facebook channel</a>
+        or in person at the sanctuary.
+      </p>
+
+      <div class="foot-letter__utility" data-anim="rise" style="--step: 2">
+        <a class="foot__link" href="#pathway-1">Five Pathways</a>
+        <a class="foot__link" href="#ledger">Public Record</a>
+        <a class="foot__link" href="#top">Return to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog: Verified Donation Guidance -->
+  <dialog id="donate-dialog" class="donate-dialog" closedby="any" aria-labelledby="donate-dialog-title">
+    <div class="donate-dialog__inner">
+      <div class="donate-dialog__head">
+        <h2 id="donate-dialog-title" class="donate-dialog__title">Support with verified stewardship</h2>
+        <button
+          class="icon-close"
+          type="button"
+          command="close"
+          commandfor="donate-dialog"
+          data-close-donate
+          aria-label="Close donation guidance"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19"/>
+            <line x1="19" y1="5" x2="5" y2="19"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="donate-dialog__program" data-dialog-program>General Charitable Fund</p>
+
+      <p class="donate-dialog__copy">
+        To protect benefactors from fraudulent accounts, Phật Đảnh Bảo Vương Trust &amp; Charity confirms official transfer details exclusively through its verified Facebook page and in-person sanctuary reception in Lương Sơn, Nha Trang.
+      </p>
+
+      <dl class="donate-dialog__facts">
+        <div class="donate-dialog__fact">
+          <dt>Official online channel</dt>
+          <dd>facebook.com/PhatDanhBaoVuongTrustandCharity</dd>
+        </div>
+        <div class="donate-dialog__fact">
+          <dt>Sanctuary reception</dt>
+          <dd>Suối Ngang, Cát Lợi, Vĩnh Lương, Nha Trang, Khánh Hòa</dd>
+        </div>
+        <div class="donate-dialog__fact">
+          <dt>In-kind offerings</dt>
+          <dd>Dry rice, cotton blankets, school notebooks, medical essentials</dd>
+        </div>
+      </dl>
+
+      <div class="donate-dialog__actions">
+        <a
+          class="btn btn--accent"
+          href="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity"
+          target="_blank"
+          rel="noopener noreferrer"
+          autofocus
+        >
+          Open official Facebook &#x2197;
+        </a>
+
+        <button
+          class="btn btn--outline copy-btn"
+          type="button"
+          data-copy-url="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity"
+        >
+          <span class="copy-btn__label">Copy official link</span>
+        </button>
+
+        <button
+          class="btn btn--ghost"
+          type="button"
+          command="close"
+          commandfor="donate-dialog"
+          data-close-donate
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="main-v3.js" defer></script>
+</body>
+</html>

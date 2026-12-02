@@ -1,0 +1,85 @@
+/* Hallmark · tokens.css
+ * theme: custom · vibe: "ceremonial lacquer crimson, monastic warmth, editorial print"
+ * paper: oklch(36% 0.145 25) · accent: oklch(82% 0.135 82)
+ * display: Fraunces · body: IBM Plex Sans · outlier: JetBrains Mono
+ * axes: mid / roman-serif / chromatic-amber ~82deg
+ */
+
+:root {
+  /* Colour — Ceremonial Lacquer Crimson & Burnished Temple Gold (OKLCH) */
+  --color-paper:       oklch(36% 0.145 25);   /* primary red background (#77010f) */
+  --color-paper-2:     oklch(41% 0.148 25);   /* elevated lacquer red (#89171c) */
+  --color-paper-3:     oklch(28% 0.115 24);   /* recessed sanctuary crimson (#540008) */
+  --color-backdrop:    oklch(16% 0.065 24 / 0.72);
+
+  --color-rule:        oklch(52% 0.095 28);   /* primary hairline rule */
+  --color-rule-2:      oklch(60% 0.085 32);   /* interactive border rule */
+
+  --color-ink:         oklch(96% 0.012 78);   /* warm rice-paper ivory (10.4:1 on paper) */
+  --color-ink-2:       oklch(89% 0.018 74);   /* parchment secondary text (8.4:1 on paper) */
+  --color-muted:       oklch(82% 0.024 68);   /* warm linen captions (6.7:1 on paper) */
+  --color-neutral:     oklch(75% 0.032 58);   /* supporting mid-tone */
+
+  --color-accent:      oklch(82% 0.135 82);   /* burnished temple gold (6.65:1 on paper) */
+  --color-accent-hover: oklch(86% 0.145 84);  /* lifted gold on hover */
+  --color-accent-ink:  oklch(24% 0.085 24);   /* deep lacquer ink on gold (9.58:1) */
+  --color-focus:       oklch(90% 0.160 86);   /* high-visibility focus ring (8.28:1) */
+
+  --color-error:       oklch(88% 0.130 62);   /* luminous warm amber error (7.43:1 on red) */
+  --color-success:     oklch(87% 0.110 155);  /* pale jade confirmation (8.23:1 on red) */
+
+  /* Typography — 2+1 discipline (Display + Body + Mono outlier <= 2 slots) */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-body:    "IBM Plex Sans", "Helvetica Neue", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  /* Major third (1.25) type scale */
+  --text-xs:      0.75rem;    /* 12px — small caps & captions */
+  --text-sm:      0.875rem;   /* 14px — metadata & controls */
+  --text-base:    1rem;       /* 16px — body floor */
+  --text-md:      1.25rem;    /* 20px — lead & subheadings */
+  --text-lg:      1.5625rem;  /* 25px — section subheads */
+  --text-xl:      1.9531rem;  /* 31.25px — section titles */
+  --text-2xl:     2.4414rem;  /* 39px — editorial quotes */
+  --text-display: clamp(2.4rem, 4.2vw + 0.9rem, 4.35rem);
+
+  /* 4pt spacing scale */
+  --space-3xs: 0.125rem;  /* 2px */
+  --space-2xs: 0.25rem;   /* 4px */
+  --space-xs:  0.5rem;    /* 8px */
+  --space-sm:  0.75rem;   /* 12px */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2.5rem;    /* 40px */
+  --space-2xl: 4rem;      /* 64px */
+  --space-3xl: 6rem;      /* 96px */
+
+  /* Layout geometry */
+  --page-gutter:  clamp(1rem, 4vw, 3.5rem);
+  --container-max: 78rem;
+  --measure:       62ch;
+
+  /* Borders & radii */
+  --rule-hair:   1px;
+  --rule-strong: 2px;
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+
+  /* Motion — three named easings & three duration buckets */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long:  380ms;
+
+  /* Named z-index scale */
+  --z-base:     1;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-modal:    400;
+  --z-toast:    500;
+}

@@ -1,0 +1,93 @@
+/* Hallmark · tokens-v3.css
+ * theme: custom · vibe: "warm alabaster ivory, sumi ink, temple celadon-jade seal, meditative restraint"
+ * paper: oklch(96.2% 0.011 84) · accent: oklch(38.5% 0.118 156)
+ * display: Cormorant Garamond · body: Newsreader · outlier: JetBrains Mono
+ * axes: light / high-contrast-serif / chromatic-other (jade ~156deg)
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Colour — Warm Alabaster Ivory, Sumi Ink & Monastic Celadon-Jade Seal (OKLCH) */
+  --color-surface:      oklch(98.2% 0.007 84);   /* vellum sheet for dialogs & form fields */
+  --color-paper:        oklch(96.2% 0.011 84);   /* primary warm alabaster ivory paper */
+  --color-paper-2:      oklch(93.2% 0.014 82);   /* aged monastic linen band */
+  --color-paper-3:      oklch(91.5% 0.014 80);   /* quiet sandstone recess & footer surface */
+  --color-backdrop:     oklch(19.0% 0.014 70 / 0.44);
+
+  --color-rule:         oklch(83.5% 0.014 78);   /* primary editorial hairline rule */
+  --color-rule-2:       oklch(60.5% 0.014 74);   /* interactive UI boundary rule >= 3:1 on paper */
+
+  --color-ink:          oklch(20.5% 0.012 68);   /* deep sumi-charcoal ink (> 15:1 on paper) */
+  --color-ink-2:        oklch(35.0% 0.012 70);   /* warm umber-charcoal body prose (> 10:1 on paper) */
+  --color-muted:        oklch(42.5% 0.013 72);   /* weathered stone marginalia (> 7.2:1 on paper, > 6:1 on paper-3) */
+  --color-neutral:      oklch(54.0% 0.013 74);   /* supporting mid-stone tone */
+
+  --color-accent:       oklch(38.5% 0.118 156);  /* deep monastic celadon-jade seal (> 9.5:1 on paper) */
+  --color-accent-hover: oklch(32.5% 0.112 156);  /* deeper jade on hover */
+  --color-accent-ink:   oklch(97.2% 0.008 84);   /* warm alabaster text on jade fill (> 9.8:1) */
+  --color-accent-soft:  oklch(92.4% 0.020 156);  /* whisper celadon wash for active subtle fills */
+  --color-focus:        oklch(44.0% 0.165 156);  /* high-visibility jade focus ring */
+
+  --color-error:        oklch(44.0% 0.155 26);   /* restrained lacquer vermilion (> 7.5:1 on surface) */
+  --color-success:      oklch(38.5% 0.118 156);  /* jade confirmation (> 9.5:1 on surface) */
+
+  --shadow-dialog:      0 18px 44px oklch(20.5% 0.012 68 / 0.14), 0 2px 10px oklch(20.5% 0.012 68 / 0.06);
+
+  /* Typography — 2+1 discipline (Display + Body + Mono outlier <= 2 slots) */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-body:    "Newsreader", "Iowan Old Style", serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  /* Major third (1.25) type scale */
+  --text-xs:      0.75rem;    /* 12px — folio stamps & small caps */
+  --text-sm:      0.875rem;   /* 14px — captions, labels & quiet UI */
+  --text-base:    1.0625rem;  /* 17px — long-form editorial reading floor */
+  --text-md:      1.25rem;    /* 20px — lede & opening prose */
+  --text-lg:      1.5625rem;  /* 25px — chapter subheadings */
+  --text-xl:      1.9531rem;  /* 31.25px — section titles */
+  --text-2xl:     2.4414rem;  /* 39px — room quote */
+  --text-display: clamp(2.5rem, 4.4vw + 0.95rem, 4.6rem);
+
+  /* 4pt spacing scale */
+  --space-3xs: 0.125rem;  /*  2px */
+  --space-2xs: 0.25rem;   /*  4px */
+  --space-xs:  0.5rem;    /*  8px */
+  --space-sm:  0.75rem;   /* 12px */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2.5rem;    /* 40px */
+  --space-2xl: 4rem;      /* 64px */
+  --space-3xl: 6rem;      /* 96px */
+  --space-4xl: 8.5rem;    /* 136px */
+
+  /* Layout geometry — editorial reading column with asymmetric desktop margin */
+  --page-gutter:   clamp(1.125rem, 4vw, 3.5rem);
+  --column-offset: clamp(0rem, 9vw, 9.5rem);
+  --measure:       62ch;
+  --measure-wide:  72ch;
+
+  /* Borders & radii */
+  --rule-hair:   1px;
+  --rule-strong: 2px;
+  --radius-none: 0px;
+  --radius-sm:   2px;
+
+  /* Motion — three named easings & three duration buckets */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long:  420ms;
+
+  /* Named z-index scale */
+  --z-base:     1;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-modal:    400;
+  --z-toast:    500;
+  --z-tooltip:  600;
+}

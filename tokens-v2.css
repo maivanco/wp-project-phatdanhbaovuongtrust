@@ -1,0 +1,91 @@
+/* Hallmark · tokens-v2.css
+ * theme: custom · vibe: "sunlit rice-paper white, raw monastic linen, restrained lacquer crimson seal, burnished bronze"
+ * paper: oklch(98.0% 0.007 82) · accent: oklch(41.5% 0.135 24) · ochre: oklch(47.5% 0.092 68)
+ * display: Fraunces · body: IBM Plex Sans · outlier: JetBrains Mono
+ * axes: light / roman-serif / warm-lacquer-crimson
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Colour — Sunlit Rice-Paper White, Warm Linen & Restrained Lacquer Crimson (OKLCH) */
+  --color-surface:      oklch(99.2% 0.004 84);   /* crisp porcelain white for cards, popovers & dialogs (#fefcf9) */
+  --color-paper:        oklch(98.0% 0.007 82);   /* primary warm rice-paper white background (#fbf8f3) */
+  --color-paper-2:      oklch(94.8% 0.012 80);   /* soft unbleached linen band (#f2ede5) */
+  --color-paper-3:      oklch(92.2% 0.015 78);   /* warm archival sandstone footer & hover surface (#ebe4da) */
+  --color-backdrop:     oklch(20.0% 0.018 52 / 0.48);
+
+  --color-rule:         oklch(84.0% 0.014 76);   /* primary editorial hairline rule (#d0c9c1) */
+  --color-rule-2:       oklch(61.0% 0.016 70);   /* interactive UI boundary rule >= 3:1 on all papers (#8a8279) */
+
+  --color-ink:          oklch(21.0% 0.016 52);   /* deep weathered teak ink (16.77:1 on paper) */
+  --color-ink-2:        oklch(35.5% 0.016 56);   /* warm charcoal-umber body copy (10.50:1 on paper) */
+  --color-muted:        oklch(47.5% 0.015 62);   /* warm temple stone captions (6.33:1 on paper, 5.32:1 on paper-3) */
+  --color-neutral:      oklch(55.0% 0.014 66);   /* supporting mid-tone stone */
+
+  --color-accent:       oklch(41.5% 0.135 24);   /* restrained lacquer crimson seal (8.74:1 on paper) */
+  --color-accent-hover: oklch(35.5% 0.130 24);   /* deeper crimson on hover (10.98:1 with accent-ink) */
+  --color-accent-ink:   oklch(97.5% 0.008 82);   /* warm ivory ink on crimson CTA (8.62:1) */
+  --color-ochre:        oklch(47.5% 0.092 68);   /* burnished temple bronze-ochre for links & diagram (6.44:1 on paper) */
+  --color-focus:        oklch(42.0% 0.145 24);   /* crisp crimson focus ring */
+
+  --color-error:        oklch(45.5% 0.165 26);   /* high-contrast vermilion error (7.76:1 on surface) */
+  --color-success:      oklch(42.5% 0.098 152);  /* monastic jade confirmation (7.73:1 on surface) */
+
+  --shadow-overlay:     0 14px 36px oklch(21.0% 0.016 52 / 0.12), 0 2px 8px oklch(21.0% 0.016 52 / 0.06);
+
+  /* Typography — 2+1 discipline (Display + Body + Mono outlier <= 2 slots) */
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-body:    "IBM Plex Sans", "Helvetica Neue", sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  /* Major third (1.25) type scale */
+  --text-xs:      0.75rem;    /* 12px — small caps & captions */
+  --text-sm:      0.875rem;   /* 14px — metadata & controls */
+  --text-base:    1rem;       /* 16px — body floor */
+  --text-md:      1.25rem;    /* 20px — lead & subheadings */
+  --text-lg:      1.5625rem;  /* 25px — section subheads */
+  --text-xl:      1.9531rem;  /* 31.25px — section titles */
+  --text-2xl:     2.4414rem;  /* 39px — editorial quotes */
+  --text-display: clamp(2.4rem, 4.2vw + 0.9rem, 4.35rem);
+
+  /* 4pt spacing scale */
+  --space-3xs: 0.125rem;  /* 2px */
+  --space-2xs: 0.25rem;   /* 4px */
+  --space-xs:  0.5rem;    /* 8px */
+  --space-sm:  0.75rem;   /* 12px */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2.5rem;    /* 40px */
+  --space-2xl: 4rem;      /* 64px */
+  --space-3xl: 6rem;      /* 96px */
+
+  /* Layout geometry */
+  --page-gutter:   clamp(1rem, 4vw, 3.5rem);
+  --container-max: 78rem;
+  --measure:       62ch;
+
+  /* Borders & radii */
+  --rule-hair:   1px;
+  --rule-strong: 2px;
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+
+  /* Motion — three named easings & three duration buckets */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long:  380ms;
+
+  /* Named z-index scale */
+  --z-base:     1;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-modal:    400;
+  --z-toast:    500;
+}
