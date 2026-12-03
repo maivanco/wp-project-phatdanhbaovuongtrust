@@ -32,6 +32,16 @@
   --color-error:        oklch(45.5% 0.165 26);   /* high-contrast vermilion error (7.76:1 on surface) */
   --color-success:      oklch(42.5% 0.098 152);  /* monastic jade confirmation (7.73:1 on surface) */
 
+  /* Hero carousel photographic overlay tokens (high-contrast on dark teak scrim) */
+  --color-hero-ink:     oklch(97.5% 0.008 82);   /* warm rice-paper ivory ink over hero photo */
+  --color-hero-muted:   oklch(86.0% 0.012 78);   /* warm parchment metadata over hero photo */
+  --color-hero-accent:  oklch(76.0% 0.115 72);   /* burnished bronze-gold highlight over dark scrim */
+  --color-hero-control: oklch(18.0% 0.016 52 / 0.72);
+  --color-hero-border:  oklch(96.0% 0.010 80 / 0.40);
+  --color-scrim-strong: oklch(14.0% 0.016 52 / 0.88);
+  --color-scrim-mid:    oklch(15.0% 0.016 52 / 0.62);
+  --color-scrim-soft:   oklch(16.0% 0.016 52 / 0.24);
+
   --shadow-overlay:     0 14px 36px oklch(21.0% 0.016 52 / 0.12), 0 2px 8px oklch(21.0% 0.016 52 / 0.06);
 
   /* Typography — 2+1 discipline (Display + Body + Mono outlier <= 2 slots) */

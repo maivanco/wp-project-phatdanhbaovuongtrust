@@ -78,6 +78,291 @@
     syncNavLayout();
   }
 
+  /* 2b. Full-Bleed Hero Carousel (Native scroll-snap, CSS order endless looping,
+         live rAF marker sync, scrollend / debounced settle handler, polite status) */
+  const heroCarousel = document.querySelector('[data-hero-carousel]');
+  if (heroCarousel) {
+    const track = heroCarousel.querySelector('[data-carousel-track]');
+    const slides = track ? Array.from(track.children) : [];
+    const prevSlideBtn = heroCarousel.querySelector('[data-direction="previous"]');
+    const nextSlideBtn = heroCarousel.querySelector('[data-direction="next"]');
+    const markersNav = heroCarousel.querySelector('[data-carousel-markers]');
+    const statusEl = heroCarousel.querySelector('[data-carousel-status]');
+    const counterEl = heroCarousel.querySelector('[data-carousel-counter]');
+
+    const prefersNoReducedMotion = () =>
+      window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+    if (track && slides.length > 0) {
+      if (prefersNoReducedMotion()) {
+        document.documentElement.classList.add('has-carousel-motion');
+      }
+
+      const canLoop = slides.length >= 3;
+      const supportsScrollEnd = 'onscrollend' in window;
+
+      // Feature-detect CSS sibling-count(); only set fallback custom property when absent
+      if (canLoop && !CSS.supports('order: sibling-count()')) {
+        track.style.setProperty('--children-count', String(slides.length));
+      }
+
+      // Build accessible marker buttons from each slide's data-marker-name
+      const markers = [];
+      if (markersNav) {
+        markersNav.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hero-carousel__marker';
+          btn.setAttribute(
+            'aria-label',
+            slide.getAttribute('data-marker-name') || `Go to slide ${idx + 1}`
+          );
+          const bar = document.createElement('span');
+          bar.className = 'hero-carousel__marker-bar';
+          bar.setAttribute('aria-hidden', 'true');
+          btn.appendChild(bar);
+          markersNav.appendChild(btn);
+          markers.push(btn);
+        });
+      }
+
+      let settledIndex = 0;
+      let liveIndex = 0;
+      let pendingTarget = null;
+      let pendingStartLeft = null;
+      let queuedDirection = null;
+      let unlockFrame = null;
+      let scrollRaf = null;
+      let fallbackSettleTimer = null;
+
+      const getVisualSlides = () =>
+        [...slides].sort((a, b) => a.offsetLeft - b.offsetLeft);
+
+      const getNearestSlideIndex = () => {
+        const trackCenter = track.scrollLeft + track.clientWidth / 2;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        slides.forEach((slide, idx) => {
+          const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+          const dist = Math.abs(slideCenter - trackCenter);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = idx;
+          }
+        });
+        return bestIdx;
+      };
+
+      const syncIndicators = (index) => {
+        liveIndex = index;
+        markers.forEach((btn, idx) => {
+          if (idx === index) {
+            btn.setAttribute('aria-current', 'true');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+        slides.forEach((slide, idx) => {
+          if (idx === index) {
+            slide.setAttribute('data-active', 'true');
+          } else {
+            slide.removeAttribute('data-active');
+          }
+        });
+        if (counterEl) {
+          counterEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(
+            slides.length
+          ).padStart(2, '0')}`;
+        }
+      };
+
+      const syncFiniteButtons = (index) => {
+        if (canLoop || !prevSlideBtn || !nextSlideBtn) return;
+        const disablePrev = index <= 0;
+        const disableNext = index >= slides.length - 1;
+        if (disablePrev && document.activeElement === prevSlideBtn) {
+          nextSlideBtn.focus();
+        } else if (disableNext && document.activeElement === nextSlideBtn) {
+          prevSlideBtn.focus();
+        }
+        prevSlideBtn.disabled = disablePrev;
+        nextSlideBtn.disabled = disableNext;
+      };
+
+      const scrollToSlide = (targetSlide) => {
+        if (!targetSlide) return;
+        const targetCenter = targetSlide.offsetLeft + targetSlide.offsetWidth / 2;
+        const currentCenter = track.scrollLeft + track.clientWidth / 2;
+        const delta = targetCenter - currentCenter;
+        track.scrollBy({
+          left: delta,
+          behavior: prefersNoReducedMotion() ? 'smooth' : 'auto'
+        });
+      };
+
+      const updateParking = (currentIdx, { lockOverflow = true } = {}) => {
+        if (!canLoop) return;
+        const anchor = slides[currentIdx];
+        if (!anchor) return;
+        const prevProp = track.style.getPropertyValue('--current');
+        const nextProp = String(currentIdx);
+        if (prevProp === nextProp) return;
+
+        const beforeLeft = anchor.offsetLeft;
+        const prevSnap = track.style.scrollSnapType;
+        const prevBehavior = track.style.scrollBehavior;
+        track.style.scrollSnapType = 'none';
+        track.style.scrollBehavior = 'auto';
+        if (lockOverflow) {
+          track.style.overflowX = 'hidden';
+        }
+
+        track.style.setProperty('--current', nextProp);
+        const afterLeft = anchor.offsetLeft;
+        const diff = afterLeft - beforeLeft;
+        if (diff !== 0) {
+          track.scrollBy({ left: diff, behavior: 'instant' });
+        }
+
+        track.style.scrollSnapType = prevSnap;
+        track.style.scrollBehavior = prevBehavior;
+        if (lockOverflow) {
+          cancelAnimationFrame(unlockFrame);
+          unlockFrame = requestAnimationFrame(() => {
+            unlockFrame = requestAnimationFrame(() => {
+              track.style.overflowX = '';
+            });
+          });
+        }
+      };
+
+      const resetToDomOrderForMarkerTrip = (anchorIdx) => {
+        if (!canLoop) return;
+        if (!track.style.getPropertyValue('--current')) return;
+        const anchor = slides[anchorIdx];
+        if (!anchor) return;
+        const beforeLeft = anchor.offsetLeft;
+        const prevSnap = track.style.scrollSnapType;
+        const prevBehavior = track.style.scrollBehavior;
+        track.style.scrollSnapType = 'none';
+        track.style.scrollBehavior = 'auto';
+        track.style.removeProperty('--current');
+        const afterLeft = anchor.offsetLeft;
+        const diff = afterLeft - beforeLeft;
+        if (diff !== 0) {
+          track.scrollBy({ left: diff, behavior: 'instant' });
+        }
+        track.style.scrollSnapType = prevSnap;
+        track.style.scrollBehavior = prevBehavior;
+      };
+
+      const stepByDirection = (dir) => {
+        // Hold wrap click until a marker trip settles and re-parks the slides
+        if (canLoop && !track.style.getPropertyValue('--current')) {
+          queuedDirection = dir;
+          return;
+        }
+        const visual = getVisualSlides();
+        const baseSlide =
+          pendingTarget !== null ? slides[pendingTarget] : slides[getNearestSlideIndex()];
+        const visualPos = visual.indexOf(baseSlide);
+        if (visualPos === -1) return;
+        const nextVisualPos = dir === 'next' ? visualPos + 1 : visualPos - 1;
+        const targetSlide = visual[nextVisualPos];
+        if (!targetSlide) return;
+
+        const targetIndex = slides.indexOf(targetSlide);
+        pendingTarget = targetIndex;
+        pendingStartLeft = track.scrollLeft;
+        syncIndicators(targetIndex);
+        scrollToSlide(targetSlide);
+      };
+
+      const onSettle = (announce) => {
+        // Ignore stale settle event at the exact scroll position where a new scroll was just requested
+        if (
+          pendingTarget !== null &&
+          pendingStartLeft !== null &&
+          Math.abs(track.scrollLeft - pendingStartLeft) < 2 &&
+          getNearestSlideIndex() !== pendingTarget
+        ) {
+          return;
+        }
+
+        const currentIdx = getNearestSlideIndex();
+        pendingTarget = null;
+        pendingStartLeft = null;
+
+        const hadQueued = queuedDirection !== null;
+        updateParking(currentIdx, { lockOverflow: !hadQueued });
+        syncIndicators(currentIdx);
+        syncFiniteButtons(currentIdx);
+
+        if (announce && currentIdx !== settledIndex && statusEl) {
+          statusEl.textContent = `Slide ${currentIdx + 1} of ${slides.length}`;
+        }
+        settledIndex = currentIdx;
+
+        if (hadQueued) {
+          const replayDir = queuedDirection;
+          queuedDirection = null;
+          stepByDirection(replayDir);
+        }
+      };
+
+      if (prevSlideBtn) {
+        prevSlideBtn.addEventListener('click', () => stepByDirection('previous'));
+      }
+      if (nextSlideBtn) {
+        nextSlideBtn.addEventListener('click', () => stepByDirection('next'));
+      }
+
+      markers.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          const currentIdx = getNearestSlideIndex();
+          if (idx === currentIdx && pendingTarget === null) return;
+          resetToDomOrderForMarkerTrip(currentIdx);
+          pendingTarget = idx;
+          pendingStartLeft = track.scrollLeft;
+          syncIndicators(idx);
+          scrollToSlide(slides[idx]);
+        });
+      });
+
+      track.addEventListener(
+        'scroll',
+        () => {
+          if (pendingTarget === null && scrollRaf === null) {
+            scrollRaf = requestAnimationFrame(() => {
+              scrollRaf = null;
+              const nearest = getNearestSlideIndex();
+              if (nearest !== liveIndex) {
+                syncIndicators(nearest);
+              }
+            });
+          }
+
+          if (!supportsScrollEnd) {
+            clearTimeout(fallbackSettleTimer);
+            fallbackSettleTimer = setTimeout(() => onSettle(true), 120);
+          }
+        },
+        { passive: true }
+      );
+
+      if (supportsScrollEnd) {
+        track.addEventListener('scrollend', () => onSettle(true));
+      }
+
+      // Initial silent setup on load (status region remains empty until user scrolls)
+      updateParking(0, { lockOverflow: false });
+      syncIndicators(0);
+      syncFiniteButtons(0);
+      settledIndex = 0;
+    }
+  }
+
   /* 3. Hero Guiding Vows Tablist (Manual keyboard-accessible switcher) */
   const vowCopy = [
     'Every parcel of rice, folded blanket, and medical stipend is prepared at the sanctuary and delivered directly to families in Khánh Hòa.',

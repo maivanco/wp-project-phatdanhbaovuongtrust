@@ -1,43 +1,27 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
-/* Hallmark · genre: editorial · macrostructure: Long Document · H5 hero knobs: salutation=time-stamp, body=2 paragraphs, signoff=none
 /* Hallmark · genre: editorial · macrostructure: Long Document (full-screen chapter cadence) · H5 hero knobs: salutation=time-stamp, body=1 paragraph, signoff=none
  * theme: custom · vibe: "warm alabaster ivory, sumi ink, temple celadon-jade seal, meditative restraint"
  * paper: oklch(96.2% 0.011 84) · accent: oklch(38.5% 0.118 156)
  * display: Cormorant Garamond · body: Newsreader · outlier: JetBrains Mono (2 slots: folio-stamp, ledger-num)
  * axes: light / high-contrast-serif / chromatic-other (jade ~156deg)
- * enrichment: E8 Hero Photography (Tier C documentary stills, inline) · nav: N9 Edge-aligned minimal · footer: Ft6 Letter close
- * motion: scroll-progress · chapter-reveal · dialog-layer
  * enrichment: E8 Hero Photography (Tier C documentary stills) · nav: N9 Edge-aligned minimal · footer: Ft6 Letter close
  * motion: scroll-progress · chapter-choreography · dialog-layer
+ * stack: Tailwind CSS v4 (@tailwindcss/browser@4 + @theme)
  * contrast: pass (40-41) · slop: pass (42-45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50-57)
- * studied: no · context: explicit · v3.0.0
- * studied: no · context: explicit · v3.1.0
+ * studied: no · context: explicit · v3.2.0
  */
-
-/* Base & Mobile Safety Floor */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-:root {
-  --nav-height: 4.5rem;
-}
 
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-height);
+  scroll-padding-top: 4.5rem;
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
-/* Gentle full-screen chapter snapping on desktop when motion is enabled */
-@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   html {
     scroll-snap-type: y proximity;
   }
@@ -51,44 +35,13 @@ html {
 }
 
 body {
-  margin: 0;
   overflow-x: clip;
   background-color: var(--color-paper);
   color: var(--color-ink-2);
   font-family: var(--font-body);
-  font-weight: 400;
-  font-size: var(--text-base);
-  line-height: 1.72;
-  line-height: 1.7;
   font-variant-numeric: oldstyle-nums;
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   padding-block-end: env(safe-area-inset-bottom);
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-img {
-  height: auto;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-}
-
-a {
-  color: inherit;
-}
-
-:focus {
-  outline: none;
 }
 
 :focus-visible {
@@ -97,1662 +50,347 @@ a {
   border-radius: var(--radius-sm);
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+/* --------------------------------------------------------------------------
+   1. Scroll-Driven Reading Progress Thread (Modern Web Guidance)
+   -------------------------------------------------------------------------- */
+.reading-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
 }
 
-.skip-link:focus-visible {
-  position: fixed;
-  inset-block-start: var(--space-sm);
-  inset-inline-start: var(--space-sm);
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: var(--space-sm) var(--space-md);
-  clip-path: none;
-  background-color: var(--color-ink);
-  color: var(--color-paper);
-  z-index: var(--z-tooltip);
-  text-decoration: none;
-  font-size: var(--text-sm);
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes story-progress {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    .reading-progress {
+      animation: story-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
 }
 
-.tnum {
-  font-variant-numeric: tabular-nums;
-}
-
-.muted {
-  color: var(--color-muted);
-}
-
-/* Outlier Font — strictly <= 2 roles: folio-stamp & ledger-num */
-.folio-stamp,
-.ledger-num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.folio-stamp {
-  margin: 0;
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-
-.ledger-num {
-  font-size: var(--text-sm);
-  letter-spacing: 0.06em;
-  color: var(--color-ink);
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   1. Scroll Progress Thread (Modern Web Guidance: scroll-progress-indicator)
-   Disabled on mobile (< 40rem) and prefers-reduced-motion: reduce
+   2. Full-Screen Hero Carousel (Modern Web Guidance: native scroll-snap +
+      CSS order looping without cloning slides)
    -------------------------------------------------------------------------- */
-.reading-progress {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  height: 2px;
-  background-color: var(--color-accent);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  z-index: var(--z-sticky);
-  z-index: var(--z-toast);
-  pointer-events: none;
-  opacity: 0;
+.hero-carousel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
-  .reading-progress {
+.hero-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-carousel__track {
+    scroll-behavior: smooth;
+  }
+}
+
+.hero-carousel__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* Endless looping via CSS order parking (with --children-count fallback) */
+.hero-carousel__track > :first-child {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+}
+
+.hero-carousel__track > :last-child {
+  order: calc(-1 * clamp(0, 2 - var(--current), 1));
+}
+
+.hero-carousel__scrim {
+  background: linear-gradient(
+    to top,
+    var(--color-scrim-strong) 0%,
+    var(--color-scrim-mid) 52%,
+    var(--color-scrim-soft) 100%
+  );
+}
+
+@media (min-width: 64rem) {
+  .hero-carousel__scrim {
+    background:
+      linear-gradient(
+        to right,
+        var(--color-scrim-strong) 0%,
+        var(--color-scrim-mid) 56%,
+        var(--color-scrim-soft) 100%
+      ),
+      linear-gradient(
+        to top,
+        var(--color-scrim-strong) 0%,
+        transparent 46%
+      );
+  }
+}
+
+.hero-carousel__controls button {
+  touch-action: manipulation;
+}
+
+/* Active marker communicates state via BOTH size/width AND colour (WCAG 1.4.1) */
+.hero-carousel__marker-bar {
+  width: 1.25rem;
+  height: 2px;
+  background-color: var(--color-hero-border);
+  transition:
+    transform var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+.hero-carousel__marker[aria-current="true"] .hero-carousel__marker-bar {
+  background-color: var(--color-hero-accent);
+  transform: scaleX(1.75) scaleY(1.5);
+}
+
+/* Gentle entrance for active carousel slide copy */
+@media (prefers-reduced-motion: no-preference) {
+  .has-story-motion .hero-carousel__slide [data-slide-anim] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 640ms var(--ease-out),
+      transform 640ms var(--ease-out);
+    transition-delay: calc(var(--step, 0) * 100ms);
+  }
+
+  .has-story-motion .hero-carousel__slide[data-active="true"] [data-slide-anim] {
     opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Full-Screen Chapter Snap & Choreographed Staggered Reveals
+   Default static state: fully visible (no-JS & prefers-reduced-motion safe)
+   -------------------------------------------------------------------------- */
+.story-screen {
+  scroll-snap-align: start;
+}
+
+.foot-letter {
+  scroll-snap-align: end;
+}
+
+[data-anim] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .has-story-motion [data-anim="rise"] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 680ms var(--ease-out),
+      transform 680ms var(--ease-out);
+    transition-delay: calc(var(--step, 0) * 115ms);
+  }
+
+  .has-story-motion [data-anim="rule"] {
+    opacity: 0;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition:
+      opacity 520ms var(--ease-out),
+      transform 760ms var(--ease-out);
+    transition-delay: calc(var(--step, 0) * 115ms);
+  }
+
+  .has-story-motion [data-anim="plate"] {
+    opacity: 0;
+    transform: translateY(24px) scale(0.965);
+    transition:
+      opacity 780ms var(--ease-out),
+      transform 780ms var(--ease-out);
+    transition-delay: calc(var(--step, 0) * 115ms);
+  }
+
+  .has-story-motion [data-screen].is-active [data-anim="rise"],
+  .has-story-motion [data-screen].is-active [data-anim="plate"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .has-story-motion [data-screen].is-active [data-anim="rule"] {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Quiet Right-Edge Chapter Rail Active State
+   -------------------------------------------------------------------------- */
+.chapter-rail__tick {
+  transform-origin: right center;
+  transform: scaleX(0.6);
+  transition:
+    transform var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+.chapter-rail__label {
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
+}
+
+.chapter-rail__dot[aria-current="true"] .chapter-rail__tick {
+  background-color: var(--color-accent);
+  transform: scaleX(1.35);
+}
+
+.chapter-rail__dot[aria-current="true"] {
+  color: var(--color-accent);
+}
+
+.chapter-rail__dot:focus-visible .chapter-rail__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-rail:hover .chapter-rail__label,
+  .chapter-rail__dot:hover .chapter-rail__label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .chapter-rail__dot:hover .chapter-rail__tick {
+    background-color: var(--color-accent);
+    transform: scaleX(1.2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Bespoke Relief Route SVG Diagram (Locked Tokens)
+   -------------------------------------------------------------------------- */
+.diagram__bg          { fill: var(--color-paper-2); }
+.diagram__contour     { stroke: var(--color-rule); stroke-width: 1.25; }
+.diagram__route       { stroke: var(--color-accent); stroke-width: 2; stroke-dasharray: 5 5; }
+.diagram__dot         { fill: var(--color-ink); }
+.diagram__dot--accent { fill: var(--color-accent); }
+.diagram__ring        { stroke: var(--color-accent); stroke-width: 1.25; opacity: 0.45; }
+.diagram__hair        { stroke: var(--color-rule-2); stroke-width: 1; }
+.diagram__kicker      { fill: var(--color-muted); font-family: var(--font-body); font-size: 11px; letter-spacing: 0.14em; }
+.diagram__label       { fill: var(--color-ink); font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+.diagram__sub         { fill: var(--color-muted); font-family: var(--font-body); font-size: 12px; }
+
+/* --------------------------------------------------------------------------
+   5. 8-State Form Field States (Error / Success Glyphs & Constant 1px Border)
+   -------------------------------------------------------------------------- */
+.field[data-state="error"] .input-field   { border-color: var(--color-error); }
+.field[data-state="success"] .input-field { border-color: var(--color-success); }
+.field[data-state="error"] .field__helper { color: var(--color-error); }
+
+.field[data-state="error"] .field__glyph::before {
+  content: "!";
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--color-error);
+  border-radius: 9999px;
+  color: var(--color-error);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.field[data-state="success"] .field__glyph::before {
+  content: "✓";
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.copy-btn[data-state="copied"] {
+  border-color: var(--color-success);
+  color: var(--color-success);
+  background-color: var(--color-accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   6. Native <dialog> Top-Layer Entry & Exit Transitions (Modern Web Guidance)
+   -------------------------------------------------------------------------- */
+.donate-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: min(85dvh, 44rem);
+  box-shadow: var(--shadow-dialog);
+
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--dur-short);
+  transition-timing-function: var(--ease-in);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .donate-dialog {
+    transform: scale(0.97) translateY(6px);
+  }
+}
+
+.donate-dialog::backdrop {
+  background-color: transparent;
+  transition-property: background-color, display, overlay;
+  transition-duration: var(--dur-short);
+  transition-timing-function: var(--ease-in);
+  transition-behavior: allow-discrete;
+}
+
+:is(.donate-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+  transition-duration: var(--dur-long);
+  transition-timing-function: var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      @keyframes story-progress {
-        from {
-          transform: scaleX(0);
-        }
+    transform: scale(1) translateY(0);
 
-        to {
-          transform: scaleX(1);
-        }
-      }
-
-      .reading-progress {
-        animation: story-progress auto linear;
-        animation-timeline: scroll(root block);
-      }
+    @starting-style {
+      transform: scale(0.97) translateY(6px);
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .reading-progress {
-      display: none;
+  &::backdrop {
+    background-color: var(--color-backdrop);
+    transition-duration: var(--dur-long);
+    transition-timing-function: var(--ease-out);
+
+    @starting-style {
+      background-color: transparent;
     }
   }
+}
 
-  /* --------------------------------------------------------------------------
-   2. N9 Edge-Aligned Minimal Navigation
-   Wordmark hard-left, single primary CTA hard-right, vast silence between
-   -------------------------------------------------------------------------- */
-  .nav-edge {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: var(--z-sticky);
-    min-height: var(--nav-height);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    padding-block: var(--space-sm);
-    padding-inline: var(--page-gutter);
-    background-color: var(--color-paper);
-    border-block-end: var(--rule-hair) solid var(--color-rule);
+@media (prefers-reduced-motion: reduce) {
+  .donate-dialog,
+  .donate-dialog::backdrop {
+    transition-duration: 140ms;
   }
-
-  .wordmark {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    text-decoration: none;
-    color: var(--color-ink);
-    min-height: 44px;
-    min-width: 0;
-    white-space: nowrap;
-  }
-
-  .wordmark__emblem {
-    flex-shrink: 0;
-    color: var(--color-accent);
-  }
-
-  .wordmark__name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-style: normal;
-    font-size: clamp(1rem, 1.3vw + 0.7rem, 1.35rem);
-    letter-spacing: -0.015em;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 24rem) {
-    .wordmark__emblem {
-      display: none;
-    }
-  }
-
-  /* --------------------------------------------------------------------------
-   3. Interactive Controls — 8-State Discipline & Single-Line Affordances
-   3. Quiet Right-Edge Chapter Rail (desktop >= 60rem)
-   -------------------------------------------------------------------------- */
-  .chapter-rail {
-    display: none;
-  }
-
-  @media (min-width: 68rem) {
-    .chapter-rail {
-      position: fixed;
-      inset-inline-end: var(--space-lg);
-      inset-block-start: 50%;
-      transform: translateY(-50%);
-      z-index: var(--z-raised);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: var(--space-2xs);
-    }
-
-    .chapter-rail__dot {
-      display: inline-flex;
-      flex-direction: row-reverse;
-      align-items: center;
-      gap: var(--space-xs);
-      min-height: 28px;
-      padding-inline: var(--space-2xs);
-      text-decoration: none;
-      color: var(--color-muted);
-      white-space: nowrap;
-    }
-
-    .chapter-rail__tick {
-      display: block;
-      width: 14px;
-      height: 2px;
-      background-color: var(--color-rule-2);
-      transform-origin: right center;
-      transform: scaleX(0.65);
-      transition:
-        transform var(--dur-short) var(--ease-out),
-        background-color var(--dur-short) var(--ease-out);
-    }
-
-    .chapter-rail__label {
-      font-size: var(--text-xs);
-      letter-spacing: 0.06em;
-      opacity: 0;
-      transform: translateX(6px);
-      pointer-events: none;
-      transition:
-        opacity var(--dur-short) var(--ease-out),
-        transform var(--dur-short) var(--ease-out);
-    }
-
-    .chapter-rail__dot[aria-current="true"] .chapter-rail__tick {
-      background-color: var(--color-accent);
-      transform: scaleX(1.35);
-    }
-
-    .chapter-rail__dot[aria-current="true"] {
-      color: var(--color-accent);
-    }
-
-    .chapter-rail__dot:focus-visible .chapter-rail__label {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-
-      .chapter-rail:hover .chapter-rail__label,
-      .chapter-rail__dot:hover .chapter-rail__label {
-        opacity: 1;
-        transform: translateX(0);
-      }
-
-      .chapter-rail__dot:hover .chapter-rail__tick {
-        background-color: var(--color-accent);
-        transform: scaleX(1.2);
-      }
-    }
-  }
-
-  /* --------------------------------------------------------------------------
-   4. Interactive Controls — 8-State Discipline & Single-Line Affordances
-   -------------------------------------------------------------------------- */
-  .btn,
-  .cta-chip,
-  .text-action,
-  .story-contents__link,
-  .foot__link {
-    white-space: nowrap;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-xs);
-    min-height: 44px;
-    padding-block: var(--space-xs);
-    padding-inline: var(--space-md);
-    border: var(--rule-hair) solid transparent;
-    border-radius: var(--radius-sm);
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
-    background-color: transparent;
-    transition:
-      background-color var(--dur-short) var(--ease-out),
-      color var(--dur-short) var(--ease-out),
-      border-color var(--dur-short) var(--ease-out),
-      transform var(--dur-micro) var(--ease-out);
-  }
-
-  .btn--accent {
-    background-color: var(--color-accent);
-    color: var(--color-accent-ink);
-    border-color: var(--color-accent);
-  }
-
-  .btn--outline {
-    background-color: transparent;
-    color: var(--color-ink);
-    border-color: var(--color-rule-2);
-  }
-
-  .btn--ghost {
-    background-color: transparent;
-    color: var(--color-muted);
-    border-color: transparent;
-  }
-
-  .cta-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    min-height: 44px;
-    padding-block: var(--space-xs);
-    padding-inline: var(--space-md);
-    border: var(--rule-hair) solid var(--color-rule-2);
-    border-radius: var(--radius-sm);
-    background-color: transparent;
-    color: var(--color-ink);
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    line-height: 1;
-    cursor: pointer;
-    text-decoration: none;
-    transition:
-      background-color var(--dur-short) var(--ease-out),
-      transform var(--dur-micro) var(--ease-out);
-  }
-
-  .text-action {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2xs);
-    min-height: 44px;
-    padding-block: var(--space-2xs);
-    padding-inline: 0;
-    border: 0;
-    background-color: transparent;
-    color: var(--color-accent);
-    font-family: var(--font-body);
-    font-size: inherit;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    line-height: 1.2;
-    line-height: 1;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    text-underline-offset: 0.24em;
-    cursor: pointer;
-    transition: color var(--dur-short) var(--ease-out);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .btn--accent:hover {
-      background-color: var(--color-accent-hover);
-      border-color: var(--color-accent-hover);
-    }
-
-    .btn--outline:hover,
-    .cta-chip:hover {
-
-      .cta-chip:hover,
-      .btn--ghost:hover {
-        background-color: var(--color-paper-2);
-      }
-
-      .btn--ghost:hover {
-        background-color: var(--color-paper-2);
-
-        .story-screen--linen .btn--outline:hover,
-        .story-screen--linen .cta-chip:hover {
-          background-color: var(--color-paper);
-        }
-
-        .text-action:hover {
-          color: var(--color-accent-hover);
-        }
-      }
-
-      .btn:active,
-      .cta-chip:active {
-        transform: translateY(1px);
-      }
-
-      .btn:disabled,
-      .btn[aria-disabled="true"],
-      .cta-chip:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-        transform: none;
-      }
-
-      .btn[data-state="loading"] {
-        cursor: progress;
-        opacity: 0.78;
-      }
-
-      .nav-edge .btn--accent {
-        padding-inline: var(--space-sm);
-      }
-
-      @media (min-width: 40rem) {
-        .nav-edge {
-          padding-block: var(--space-md);
-        }
-
-        .nav-edge .btn--accent {
-          padding-inline: var(--space-lg);
-        }
-      }
-
-      /* --------------------------------------------------------------------------
-   4. Long Document Layout Geometry — Left-Biased Monograph Column
-   5. Full-Screen Story Chapters (100dvh scenes with scroll-snap)
-   -------------------------------------------------------------------------- */
-      .chronicle {
-        .story-screen {
-          min-height: calc(100dvh - var(--nav-height));
-          display: grid;
-          align-content: center;
-          padding-block-start: var(--space-xl);
-          padding-block-end: var(--space-2xl);
-          padding-inline: var(--page-gutter);
-          border-block-end: var(--rule-hair) solid var(--color-rule);
-          scroll-snap-align: start;
-        }
-
-        @media (min-width: 60rem) {
-          .story-screen {
-            padding-block-start: var(--space-2xl);
-            padding-block-end: var(--space-3xl);
-            padding-inline-end: calc(var(--page-gutter) + var(--space-2xl));
-          }
-        }
-
-        .story-screen--paper {
-          background-color: var(--color-paper);
-          color: var(--color-ink-2);
-        }
-
-        .story-screen--linen {
-          background-color: var(--color-paper-2);
-          color: var(--color-ink-2);
-        }
-
-        .screen-frame {
-          width: 100%;
-          max-width: 72rem;
-          margin-inline: auto;
-        }
-
-        .column {
-          width: 100%;
-          max-width: calc(var(--measure) + (var(--page-gutter) * 2));
-          padding-inline: var(--page-gutter);
-
-          .screen-frame--prose {
-            max-width: var(--measure);
-            margin-inline-start: 0;
-            margin-inline-end: auto;
-          }
-
-          @media (min-width: 60rem) {
-            .column {
-              .screen-frame--prose {
-                margin-inline-start: var(--column-offset);
-              }
-            }
-
-            .screen-frame--split {
-              display: grid;
-              grid-template-columns: minmax(0, 1fr);
-              align-items: center;
-              gap: var(--space-xl);
-            }
-
-            @media (min-width: 60rem) {
-              .screen-frame--split {
-                grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-                gap: var(--space-3xl);
-              }
-
-              .screen-frame--reverse {
-                grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-              }
-
-              .screen-frame--participate {
-                grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-                align-items: start;
-              }
-            }
-
-            .screen-copy {
-              min-width: 0;
-            }
-
-            .screen-intro {
-              margin-block-end: var(--space-xl);
-              max-width: var(--measure);
-            }
-
-            .screen-actions {
-              display: flex;
-              flex-wrap: wrap;
-              align-items: center;
-              gap: var(--space-md) var(--space-lg);
-              margin-block-start: var(--space-xl);
-            }
-
-            .screen-actions--stack {
-              flex-direction: column;
-              align-items: flex-start;
-              gap: var(--space-sm);
-            }
-
-            /* --------------------------------------------------------------------------
-   5. Scroll-Driven Story Section Animation (Modern Web Guidance)
-   Default static state: fully legible (mobile < 40rem & reduced-motion)
-   6. Story Chapter Choreography — Visible, Serene Staggered Entrances
-   Safe default: fully visible if JS is absent or reduced-motion is active.
-   Armed via html.has-story-motion + [data-screen].is-active.
-   -------------------------------------------------------------------------- */
-            .story-chapter {
-              [data-anim] {
-                opacity: 1;
-                transform: none;
-              }
-
-              @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
-                @supports ((animation-timeline: view()) and (animation-range: entry)) {
-                  @keyframes chapter-arrive {
-                    from {
-                      opacity: 0;
-                      transform: translateY(16px);
-                    }
-
-                    to {
-                      opacity: 1;
-                      transform: translateY(0);
-                    }
-                  }
-
-                  @media (prefers-reduced-motion: no-preference) {
-                    .has-story-motion [data-anim="rise"] {
-                      opacity: 0;
-                      transform: translateY(28px);
-                      transition:
-                        opacity 660ms var(--ease-out),
-                        transform 660ms var(--ease-out);
-                      transition-delay: calc(var(--step, 0) * 115ms);
-                    }
-
-                    .story-chapter:not(.story-chapter--opening) {
-                      animation: chapter-arrive auto linear both;
-                      animation-timeline: view(block);
-                      animation-range: entry 0% entry 28%;
-                    }
-
-                    .has-story-motion [data-anim="rule"] {
-                      opacity: 0;
-                      transform-origin: left center;
-                      transform: scaleX(0);
-                      transition:
-                        opacity 520ms var(--ease-out),
-                        transform 760ms var(--ease-out);
-                      transition-delay: calc(var(--step, 0) * 115ms);
-                    }
-
-                    /* IntersectionObserver fallback when native view() timeline is unavailable */
-                    .js-io-reveal .story-chapter:not(.story-chapter--opening) {
-                      .has-story-motion [data-anim="plate"] {
-                        opacity: 0;
-                        transform: translateY(14px);
-                        transform: translateY(24px) scale(0.965);
-                        transition:
-                          opacity var(--dur-long) var(--ease-out),
-                          transform var(--dur-long) var(--ease-out);
-                        opacity 780ms var(--ease-out),
-                        transform 780ms var(--ease-out);
-                        transition-delay: calc(var(--step, 0) * 115ms);
-                      }
-
-                      .js-io-reveal .story-chapter.is-visible {
-
-                        .has-story-motion [data-screen].is-active [data-anim="rise"],
-                        .has-story-motion [data-screen].is-active [data-anim="plate"] {
-                          opacity: 1;
-                          transform: none;
-                          transform: translateY(0) scale(1);
-                        }
-                      }
-
-                      /* Gentle first-load arrival on the opening chapter only */
-                      @media (prefers-reduced-motion: no-preference) {
-                        @keyframes opening-settle {
-                          from {
-                            opacity: 0;
-                            transform: translateY(8px);
-                          }
-
-                          to {
-                            opacity: 1;
-                            transform: none;
-                          }
-
-                          .has-story-motion [data-screen].is-active [data-anim="rule"] {
-                            opacity: 1;
-                            transform: scaleX(1);
-                          }
-                        }
-
-                        .story-chapter--opening {
-                          animation: opening-settle var(--dur-long) var(--ease-out) both;
-                        }
-
-                        /* Editorial hairline rule accent inside chapters */
-                        .story-rule {
-                          display: block;
-                          width: min(4.5rem, 24%);
-                          height: var(--rule-hair);
-                          background-color: var(--color-accent);
-                          margin-block: var(--space-md) var(--space-lg);
-                        }
-
-                        /* --------------------------------------------------------------------------
-   6. Chapter 1: H5 Letter Hero & Inline Documentary Plates
-   7. Typography & Documentary Plates (Strictly Roman Headers — Gate 38a)
-   -------------------------------------------------------------------------- */
-                        .story-chapter--opening {
-                          padding-block-start: var(--space-xl);
-                          padding-block-end: var(--space-2xl);
-                        }
-
-                        @media (min-width: 60rem) {
-                          .story-chapter--opening {
-                            padding-block-start: var(--space-2xl);
-                            padding-block-end: var(--space-3xl);
-                          }
-                        }
-
-                        .opening-dateline {
-                          display: flex;
-                          flex-wrap: wrap;
-                          align-items: baseline;
-                          gap: var(--space-xs);
-                          margin: 0 0 var(--space-md);
-                          font-size: var(--text-sm);
-                          color: var(--color-muted);
-                          letter-spacing: 0.02em;
-                        }
-
-                        .chronicle__title {
-                          margin: 0 0 var(--space-lg);
-                          margin: 0;
-                          font-family: var(--font-display);
-                          font-weight: 700;
-                          font-style: normal;
-                          font-size: var(--text-display);
-                          line-height: 1.08;
-                          line-height: 1.06;
-                          letter-spacing: -0.025em;
-                          color: var(--color-ink);
-                          overflow-wrap: anywhere;
-                          min-width: 0;
-                          max-width: 18ch;
-                          max-width: 16ch;
-                        }
-
-                        .chronicle__lede {
-                          margin: 0 0 var(--space-md);
-                          margin: 0;
-                          font-size: var(--text-md);
-                          line-height: 1.62;
-                          line-height: 1.58;
-                          color: var(--color-ink);
-                          max-width: 56ch;
-                          max-width: 52ch;
-                        }
-
-                        .chronicle__prose {
-                          margin: 0 0 var(--space-md);
-                          font-size: var(--text-base);
-                          line-height: 1.74;
-                          line-height: 1.72;
-                          color: var(--color-ink-2);
-                          max-width: var(--measure);
-                        }
-
-                        .chronicle__prose--intro {
-                          margin-block-end: var(--space-xl);
-
-                          .chronicle__prose:last-child {
-                            margin-block-end: 0;
-                          }
-
-                          .chronicle__inline-action {
-                            margin: var(--space-lg) 0 0;
-                            font-size: var(--text-base);
-
-                            .chronicle__prose--lead {
-                              font-size: var(--text-md);
-                              line-height: 1.6;
-                              color: var(--color-ink);
-                            }
-
-                            /* Inline chapter jump strip — subordinate editorial table of contents */
-                            .story-contents {
-                              display: flex;
-                              flex-wrap: wrap;
-                              align-items: center;
-                              gap: var(--space-xs) var(--space-lg);
-                              margin-block-start: var(--space-xl);
-                              padding-block-start: var(--space-md);
-                              border-block-start: var(--rule-hair) solid var(--color-rule);
-
-                              .chapter-head {
-                                margin: var(--space-xs) 0 0;
-                                font-family: var(--font-display);
-                                font-weight: 700;
-                                font-style: normal;
-                                font-size: clamp(1.85rem, 2.4vw + 1rem, 2.75rem);
-                                line-height: 1.14;
-                                letter-spacing: -0.02em;
-                                color: var(--color-ink);
-                                overflow-wrap: anywhere;
-                                min-width: 0;
-                              }
-
-                              .story-contents__link {
-                                display: inline-flex;
-                                align-items: center;
-                                min-height: 44px;
-                                font-size: var(--text-sm);
-                                line-height: 1;
-                                color: var(--color-muted);
-                                text-decoration: none;
-                                transition: color var(--dur-short) var(--ease-out);
-
-                                .pathway-index {
-                                  margin: 0;
-                                  font-family: var(--font-display);
-                                  font-weight: 700;
-                                  font-style: normal;
-                                  font-size: var(--text-md);
-                                  letter-spacing: 0.14em;
-                                  color: var(--color-accent);
-                                }
-
-                                @media (hover: hover) and (pointer: fine) {
-                                  .story-contents__link:hover {
-                                    color: var(--color-accent);
-                                  }
-
-                                  .pathway-subhead {
-                                    margin: var(--space-xs) 0 0;
-                                    font-family: var(--font-display);
-                                    font-weight: 700;
-                                    font-style: normal;
-                                    font-size: clamp(1.5rem, 1.8vw + 0.9rem, 2.15rem);
-                                    line-height: 1.18;
-                                    color: var(--color-ink);
-                                    overflow-wrap: anywhere;
-                                    min-width: 0;
-                                  }
-
-                                  /* Inline documentary plates — sized to editorial measure, never full-bleed */
-                                  .story-plate {
-                                    width: 100%;
-                                    max-width: calc(var(--measure-wide) + (var(--page-gutter) * 2));
-                                    margin-block-start: var(--space-xl);
-                                    margin-block-end: 0;
-                                    margin-inline-start: 0;
-                                    margin-inline-end: auto;
-                                    padding-inline: var(--page-gutter);
-
-                                    .pathway-scope {
-                                      margin: var(--space-xs) 0 0;
-                                      font-size: var(--text-sm);
-                                      color: var(--color-muted);
-                                      letter-spacing: 0.02em;
-                                    }
-
-                                    .story-plate--wide {
-                                      margin-block-start: var(--space-xl);
-
-                                      .story-plate {
-                                        margin: 0;
-                                        min-width: 0;
-                                      }
-
-                                      @media (min-width: 60rem) {
-                                        .story-plate {
-                                          margin-inline-start: var(--column-offset);
-                                        }
-                                      }
-
-                                      .story-plate img,
-                                      .story-plate svg {
-                                        width: 100%;
-                                        border: var(--rule-hair) solid var(--color-rule);
-                                        border-radius: var(--radius-none);
-                                        background-color: var(--color-paper-2);
-                                      }
-
-                                      .story-plate__caption {
-                                        display: flex;
-                                        flex-wrap: wrap;
-                                        justify-content: space-between;
-                                        align-items: baseline;
-                                        gap: var(--space-xs) var(--space-md);
-                                        margin-block-start: var(--space-sm);
-                                        padding-block-end: var(--space-xs);
-                                        font-size: var(--text-sm);
-                                        line-height: 1.5;
-                                        line-height: 1.45;
-                                        color: var(--color-muted);
-                                      }
-
-                                      /* --------------------------------------------------------------------------
-   7. Chapter Headings (Strictly Roman, Stacked Vertically — Gate 38a & 54)
-   -------------------------------------------------------------------------- */
-                                      .chapter-head {
-                                        margin: 0 0 var(--space-lg);
-                                        font-family: var(--font-display);
-                                        font-weight: 700;
-                                        font-style: normal;
-                                        font-size: clamp(1.75rem, 2.2vw + 1rem, 2.5rem);
-                                        line-height: 1.16;
-                                        letter-spacing: -0.02em;
-                                        color: var(--color-ink);
-                                        overflow-wrap: anywhere;
-                                        min-width: 0;
-
-                                        /* Dual Sample Pathways (Screen 06: IV & V) */
-                                        .dual-pathways {
-                                          display: grid;
-                                          grid-template-columns: minmax(0, 1fr);
-                                          gap: var(--space-2xl);
-                                        }
-
-                                        /* Varied vertical rhythm between chapters — never identical padding everywhere */
-                                        .story-chapter--vow {
-                                          padding-block-start: var(--space-xl);
-                                          padding-block-end: var(--space-3xl);
-                                        }
-
-                                        .story-chapter--pathways {
-                                          padding-block-start: var(--space-2xl);
-                                          padding-block-end: var(--space-2xl);
-                                          border-block-start: var(--rule-hair) solid var(--color-rule);
-                                        }
-
-                                        /* --------------------------------------------------------------------------
-   8. Chapter 3: Five Sample Pathways (F4 Vertical Step Sequence)
-   -------------------------------------------------------------------------- */
-                                        .pathway-list {
-                                          list-style: none;
-                                          margin: 0;
-                                          padding: 0;
-                                          display: flex;
-                                          flex-direction: column;
-                                          gap: var(--space-3xl);
-                                        }
-
-                                        .pathway-item {
-                                          position: relative;
-                                          padding-block-start: var(--space-xl);
-                                        }
-
-                                        .pathway-item::before {
-                                          content: "";
-                                          display: block;
-                                          width: min(5rem, 22%);
-                                          height: var(--rule-hair);
-                                          background-color: var(--color-rule-2);
-                                          margin-inline-start: var(--page-gutter);
-                                          margin-block-end: var(--space-lg);
-                                        }
-
-                                        @media (min-width: 60rem) {
-                                          .pathway-item::before {
-                                            margin-inline-start: calc(var(--column-offset) + var(--page-gutter));
-
-                                            .dual-pathways {
-                                              grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-                                              gap: var(--space-3xl);
-                                            }
-                                          }
-
-                                          .pathway-item__index {
-                                            margin: 0 0 var(--space-xs);
-                                            font-family: var(--font-display);
-                                            font-weight: 600;
-                                            font-style: normal;
-                                            font-size: var(--text-md);
-                                            letter-spacing: 0.14em;
-                                            color: var(--color-accent);
-
-                                            .dual-pathway--second {
-                                              padding-inline-start: var(--space-2xl);
-                                              border-inline-start: var(--rule-hair) solid var(--color-rule);
-                                            }
-                                          }
-
-                                          .pathway-item__title {
-                                            margin: 0 0 var(--space-xs);
-                                            font-family: var(--font-display);
-                                            font-weight: 700;
-                                            font-style: normal;
-                                            font-size: clamp(1.5rem, 1.6vw + 1rem, 2.05rem);
-                                            line-height: 1.2;
-                                            letter-spacing: -0.015em;
-                                            color: var(--color-ink);
-                                            overflow-wrap: anywhere;
-                                            min-width: 0;
-                                          }
-
-                                          .pathway-item__scope {
-                                            margin: 0 0 var(--space-md);
-                                            font-size: var(--text-sm);
-                                            color: var(--color-muted);
-                                            letter-spacing: 0.02em;
-                                          }
-
-                                          .pathway-item__foot {
-                                            margin-block-start: var(--space-lg);
-                                          }
-
-                                          .pathway-item--prose-only {
-                                            padding-block-end: var(--space-xs);
-                                          }
-
-                                          /* Bespoke Relief Route Diagram (Theme-locked tokens) */
-                                          /* Bespoke Relief Route Diagram */
-                                          .relief-diagram {
-                                            width: 100%;
-                                            height: auto;
-                                          }
-
-                                          .diagram__bg {
-                                            fill: var(--color-paper-2);
-                                          }
-
-                                          .diagram__contour {
-                                            stroke: var(--color-rule);
-                                            stroke-width: 1.25;
-                                          }
-
-                                          .diagram__route {
-                                            stroke: var(--color-accent);
-                                            stroke-width: 2;
-                                            stroke-dasharray: 5 5;
-                                          }
-
-                                          .diagram__dot {
-                                            fill: var(--color-ink);
-                                          }
-
-                                          .diagram__dot--accent {
-                                            fill: var(--color-accent);
-                                          }
-
-                                          .diagram__ring {
-                                            stroke: var(--color-accent);
-                                            stroke-width: 1.25;
-                                            opacity: 0.45;
-                                          }
-
-                                          .diagram__hair {
-                                            stroke: var(--color-rule-2);
-                                            stroke-width: 1;
-                                          }
-
-                                          .diagram__kicker {
-                                            fill: var(--color-muted);
-                                            font-family: var(--font-body);
-                                            font-size: 11px;
-                                            letter-spacing: 0.14em;
-                                          }
-
-                                          .diagram__label {
-                                            fill: var(--color-ink);
-                                            font-family: var(--font-display);
-                                            font-weight: 700;
-                                            font-size: 16px;
-                                          }
-
-                                          .diagram__sub {
-                                            fill: var(--color-muted);
-                                            font-family: var(--font-body);
-                                            font-size: 12px;
-                                          }
-
-                                          /* --------------------------------------------------------------------------
-   9. Chapter 4: T3 Single Huge Quote — Room of Stillness
-   8. Screen 07: T3 Single Huge Quote Room
-   -------------------------------------------------------------------------- */
-                                          .story-chapter--room {
-                                            margin-block-start: var(--space-2xl);
-                                            padding-block: var(--space-3xl);
-                                            padding-inline: var(--page-gutter);
-                                            background-color: var(--color-paper-2);
-                                            color: var(--color-ink);
-                                            border-block: var(--rule-hair) solid var(--color-rule);
-                                          }
-
-                                          @media (min-width: 60rem) {
-                                            .story-chapter--room {
-                                              padding-block: var(--space-4xl);
-                                            }
-                                          }
-
-                                          .proof-room {
-                                            max-width: 58ch;
-                                            margin-inline: auto;
-                                            text-align: center;
-                                          }
-
-                                          .proof-room__stage {
-                                            margin: 0;
-                                            margin: var(--space-lg) 0 0;
-                                          }
-
-                                          .proof-room__quote {
-                                            margin: 0 0 var(--space-xl);
-                                            font-family: var(--font-display);
-                                            font-weight: 400;
-                                            font-style: normal;
-                                            font-size: clamp(1.5rem, 2.3vw + 0.9rem, 2.35rem);
-                                            line-height: 1.36;
-                                            font-size: clamp(1.55rem, 2.4vw + 0.9rem, 2.45rem);
-                                            line-height: 1.34;
-                                            color: var(--color-ink);
-                                            overflow-wrap: anywhere;
-                                            min-width: 0;
-                                          }
-
-                                          .proof-room__meta {
-                                            display: flex;
-                                            flex-direction: column;
-                                            gap: var(--space-2xs);
-                                            align-items: center;
-                                          }
-
-                                          .proof-room__pillar {
-                                            font-size: var(--text-sm);
-                                            font-weight: 500;
-                                            letter-spacing: 0.08em;
-                                            text-transform: uppercase;
-                                            color: var(--color-accent);
-                                          }
-
-                                          .proof-room__source {
-                                            font-size: var(--text-sm);
-                                            color: var(--color-muted);
-                                          }
-
-                                          .proof-room__controls {
-                                            display: flex;
-                                            flex-wrap: wrap;
-                                            align-items: center;
-                                            justify-content: center;
-                                            gap: var(--space-md);
-                                            margin-block-start: var(--space-xl);
-                                          }
-
-                                          /* --------------------------------------------------------------------------
-   10. Chapter 5: F3 Tabular Spec Sheet & Honest Ledger
-   9. Screen 08: F3 Honest Stewardship Ledger
-   -------------------------------------------------------------------------- */
-                                          .story-chapter--ledger {
-                                            padding-block-start: var(--space-3xl);
-                                            padding-block-end: var(--space-2xl);
-                                          }
-
-                                          .ledger-strip {
-                                            display: grid;
-                                            grid-template-columns: minmax(0, 1fr);
-                                            gap: var(--space-lg);
-                                            margin: var(--space-xl) 0 var(--space-2xl);
-                                            margin: var(--space-xl) 0 var(--space-xl);
-                                            padding-block: var(--space-lg);
-                                            border-block: var(--rule-hair) solid var(--color-rule);
-                                          }
-
-                                          @media (min-width: 40rem) {
-                                            .ledger-strip {
-                                              grid-template-columns: repeat(3, minmax(0, 1fr));
-                                              gap: var(--space-xl);
-                                            }
-                                          }
-
-                                          .ledger-strip__cell {
-                                            display: flex;
-                                            flex-direction: column;
-                                            gap: var(--space-2xs);
-                                          }
-
-                                          .ledger-strip__label {
-                                            font-size: var(--text-sm);
-                                            color: var(--color-ink);
-                                            font-weight: 500;
-                                          }
-
-                                          .ledger-strip__val {
-                                            margin: 0;
-                                            font-size: var(--text-xl);
-                                            line-height: 1.2;
-                                            color: var(--color-accent);
-                                          }
-
-                                          .ledger-strip__note {
-                                            margin: 0;
-                                            font-size: var(--text-xs);
-                                            color: var(--color-muted);
-                                          }
-
-                                          .table-wrap {
-                                            width: 100%;
-                                            overflow-x: auto;
-                                          }
-
-                                          .spec-sheet {
-                                            width: 100%;
-                                            border-collapse: collapse;
-                                            text-align: start;
-                                            font-size: var(--text-sm);
-                                          }
-
-                                          .spec-sheet thead th {
-                                            padding-block: var(--space-sm);
-                                            padding-inline-end: var(--space-md);
-                                            border-block-end: var(--rule-strong) solid var(--color-ink);
-                                            font-weight: 500;
-                                            font-size: var(--text-xs);
-                                            letter-spacing: 0.09em;
-                                            text-transform: uppercase;
-                                            color: var(--color-muted);
-                                          }
-
-                                          .spec-sheet tbody th,
-                                          .spec-sheet tbody td {
-                                            padding-block: var(--space-md);
-                                            padding-block: var(--space-sm);
-                                            padding-inline-end: var(--space-md);
-                                            border-block-end: var(--rule-hair) solid var(--color-rule);
-                                            vertical-align: top;
-                                            line-height: 1.55;
-                                            line-height: 1.5;
-                                          }
-
-                                          .spec-sheet tbody th {
-                                            font-weight: 500;
-                                            color: var(--color-ink);
-                                            white-space: nowrap;
-                                          }
-
-                                          .spec-sheet tbody td {
-                                            color: var(--color-ink-2);
-                                          }
-
-                                          @media (max-width: 39.99rem) {
-                                            .spec-sheet thead {
-                                              position: absolute;
-                                              width: 1px;
-                                              height: 1px;
-                                              overflow: hidden;
-                                              clip-path: inset(50%);
-                                            }
-
-                                            .spec-sheet,
-                                            .spec-sheet tbody,
-                                            .spec-sheet tr,
-                                            .spec-sheet th,
-                                            .spec-sheet td {
-                                              display: block;
-                                              width: 100%;
-                                            }
-
-                                            .spec-sheet tr {
-                                              padding-block: var(--space-md);
-                                              padding-block: var(--space-sm);
-                                              border-block-end: var(--rule-hair) solid var(--color-rule);
-                                            }
-
-                                            .spec-sheet tbody th,
-                                            .spec-sheet tbody td {
-                                              padding-block: var(--space-2xs);
-                                              padding-inline: 0;
-                                              border: 0;
-                                              white-space: normal;
-                                            }
-                                          }
-
-                                          /* --------------------------------------------------------------------------
-   11. Chapter 6: Participation & 8-State Inquiry Form
-   10. Screen 09: 8-State Inquiry Form
-   -------------------------------------------------------------------------- */
-                                          .story-chapter--participate {
-                                            padding-block-start: var(--space-xl);
-                                            padding-block-end: var(--space-3xl);
-
-                                            .inquiry-block {
-                                              min-width: 0;
-                                              padding: var(--space-lg);
-                                              background-color: var(--color-paper-2);
-                                              border: var(--rule-hair) solid var(--color-rule);
-                                              border-radius: var(--radius-sm);
-                                            }
-
-                                            .participate-actions {
-                                              display: flex;
-                                              flex-wrap: wrap;
-                                              align-items: center;
-                                              gap: var(--space-md) var(--space-xl);
-                                              margin-block-start: var(--space-lg);
-
-                                              @media (min-width: 40rem) {
-                                                .inquiry-block {
-                                                  padding: var(--space-xl);
-                                                }
-                                              }
-
-                                              .chapter-rule {
-                                                border: 0;
-                                                border-block-start: var(--rule-hair) solid var(--color-rule);
-                                                margin-block: var(--space-2xl);
-                                              }
-
-                                              .inquiry-block__title {
-                                                margin: 0 0 var(--space-xs);
-                                                font-family: var(--font-display);
-                                                font-weight: 700;
-                                                font-style: normal;
-                                                font-size: var(--text-xl);
-                                                font-size: var(--text-lg);
-                                                line-height: 1.2;
-                                                color: var(--color-ink);
-                                                overflow-wrap: anywhere;
-                                                min-width: 0;
-                                              }
-
-                                              .inquiry-block__lede {
-                                                margin: 0 0 var(--space-xl);
-                                                font-size: var(--text-base);
-                                                margin: 0 0 var(--space-lg);
-                                                font-size: var(--text-sm);
-                                                color: var(--color-muted);
-                                                max-width: 56ch;
-                                              }
-
-                                              .inquiry-form {
-                                                display: flex;
-                                                flex-direction: column;
-                                                gap: var(--space-md);
-                                                gap: var(--space-sm);
-                                              }
-
-                                              .inquiry-form__row {
-                                                display: grid;
-                                                grid-template-columns: minmax(0, 1fr);
-                                                gap: var(--space-md);
-                                                gap: var(--space-sm);
-                                              }
-
-                                              @media (min-width: 40rem) {
-                                                .inquiry-form__row {
-                                                  grid-template-columns: repeat(2, minmax(0, 1fr));
-                                                }
-                                              }
-
-                                              .field {
-                                                display: flex;
-                                                flex-direction: column;
-                                                gap: var(--space-2xs);
-                                              }
-
-                                              .field__label {
-                                                font-size: var(--text-sm);
-                                                font-weight: 500;
-                                                color: var(--color-ink);
-                                              }
-
-                                              .field__control {
-                                                position: relative;
-                                                display: flex;
-                                                align-items: center;
-                                              }
-
-                                              /* Constant 1px border across all 8 states; reserved 2px transparent outline prevents shift */
-                                              .input {
-                                                width: 100%;
-                                                min-height: 44px;
-                                                padding-block: var(--space-xs);
-                                                padding-inline-start: var(--space-sm);
-                                                padding-inline-end: var(--space-xl);
-                                                border: var(--rule-hair) solid var(--color-rule-2);
-                                                border-radius: var(--radius-sm);
-                                                background-color: var(--color-surface);
-                                                color: var(--color-ink);
-                                                font-family: var(--font-body);
-                                                font-size: var(--text-base);
-                                                line-height: 1.4;
-                                                outline: 2px solid transparent;
-                                                outline-offset: 1px;
-                                                transition:
-                                                  background-color var(--dur-short) var(--ease-out),
-                                                  border-color var(--dur-short) var(--ease-out);
-                                              }
-
-                                              .input::placeholder {
-                                                color: var(--color-muted);
-                                                opacity: 0.85;
-                                              }
-
-                                              .input--textarea {
-                                                min-height: 6.5rem;
-                                                min-height: 5.5rem;
-                                                padding-inline-end: var(--space-sm);
-                                                resize: vertical;
-                                              }
-
-                                              @media (hover: hover) and (pointer: fine) {
-                                                .input:hover:not(:disabled) {
-                                                  background-color: var(--color-paper-2);
-                                                  background-color: var(--color-paper);
-                                                }
-                                              }
-
-                                              .input:focus-visible {
-                                                outline: 2px solid var(--color-focus);
-                                                outline-offset: 1px;
-                                                border-color: var(--color-ink-2);
-                                              }
-
-                                              .input:disabled {
-                                                opacity: 0.55;
-                                                cursor: not-allowed;
-                                              }
-
-                                              .field[data-state="error"] .input {
-                                                border-color: var(--color-error);
-                                              }
-
-                                              .field[data-state="success"] .input {
-                                                border-color: var(--color-success);
-                                              }
-
-                                              .field__glyph {
-                                                position: absolute;
-                                                inset-inline-end: var(--space-sm);
-                                                font-size: var(--text-sm);
-                                                pointer-events: none;
-                                                line-height: 1;
-                                              }
-
-                                              .field[data-state="error"] .field__glyph::before {
-                                                content: "!";
-                                                display: inline-grid;
-                                                place-items: center;
-                                                width: 1.25rem;
-                                                height: 1.25rem;
-                                                border: var(--rule-hair) solid var(--color-error);
-                                                border-radius: 50%;
-                                                color: var(--color-error);
-                                                font-size: var(--text-xs);
-                                                font-weight: 500;
-                                              }
-
-                                              .field[data-state="success"] .field__glyph::before {
-                                                content: "✓";
-                                                color: var(--color-success);
-                                                font-weight: 500;
-                                              }
-
-                                              .field__helper {
-                                                margin: 0;
-                                                min-height: 1lh;
-                                                font-size: var(--text-sm);
-                                                font-size: var(--text-xs);
-                                                line-height: 1.45;
-                                                color: var(--color-muted);
-                                              }
-
-                                              .field[data-state="error"] .field__helper {
-                                                color: var(--color-error);
-                                              }
-
-                                              .form-actions {
-                                                margin-block-start: var(--space-xs);
-                                                margin-block-start: var(--space-2xs);
-                                              }
-
-                                              .form-status {
-                                                min-height: 1.5em;
-                                                min-height: 1.4em;
-                                                font-size: var(--text-sm);
-                                                color: var(--color-ink);
-                                              }
-
-                                              .form-status[data-tone="success"] {
-                                                color: var(--color-success);
-                                              }
-
-                                              .form-status[data-tone="error"] {
-                                                color: var(--color-error);
-                                              }
-
-                                              /* --------------------------------------------------------------------------
-   12. Ft6 Letter Close Footer
-   11. Ft6 Letter Close Footer
-   -------------------------------------------------------------------------- */
-                                              .foot-letter {
-                                                padding-block-start: var(--space-2xl);
-                                                padding-block-end: var(--space-3xl);
-                                                padding-block: var(--space-3xl);
-                                                padding-inline: var(--page-gutter);
-                                                background-color: var(--color-paper-3);
-                                                color: var(--color-ink);
-                                                border-block-start: var(--rule-hair) solid var(--color-rule);
-                                                scroll-snap-align: end;
-                                              }
-
-                                              .foot-letter__close {
-                                                margin: 0 0 var(--space-md);
-                                                font-family: var(--font-display);
-                                                font-style: normal;
-                                                font-weight: 400;
-                                                font-size: var(--text-lg);
-                                                line-height: 1.45;
-                                                color: var(--color-ink);
-                                              }
-
-                                              .foot-letter__sign {
-                                                display: inline-block;
-                                                margin-block-start: var(--space-2xs);
-                                                font-style: normal;
-                                                font-weight: 700;
-                                              }
-
-                                              .foot-letter__place {
-                                                margin: 0 0 var(--space-lg);
-                                                font-size: var(--text-sm);
-                                                color: var(--color-ink-2);
-                                              }
-
-                                              .foot-letter__ps {
-                                                margin: 0 0 var(--space-xl);
-                                                font-size: var(--text-sm);
-                                                line-height: 1.6;
-                                                color: var(--color-muted);
-                                                max-width: 58ch;
-                                              }
-
-                                              .foot__inline-link {
-                                                color: var(--color-accent);
-                                                text-decoration: underline;
-                                                text-underline-offset: 0.24em;
-                                              }
-
-                                              .foot-letter__utility {
-                                                display: flex;
-                                                flex-wrap: wrap;
-                                                align-items: center;
-                                                gap: var(--space-xs) var(--space-lg);
-                                                padding-block-start: var(--space-md);
-                                                border-block-start: var(--rule-hair) solid var(--color-rule);
-                                              }
-
-                                              .foot__link {
-                                                display: inline-flex;
-                                                align-items: center;
-                                                min-height: 44px;
-                                                font-size: var(--text-sm);
-                                                line-height: 1;
-                                                color: var(--color-ink-2);
-                                                text-decoration: none;
-                                                transition: color var(--dur-short) var(--ease-out);
-                                              }
-
-                                              @media (hover: hover) and (pointer: fine) {
-
-                                                .foot__link:hover,
-                                                .foot__inline-link:hover {
-                                                  color: var(--color-accent);
-                                                }
-                                              }
-
-                                              /* --------------------------------------------------------------------------
-   13. Native Modal Dialog — Top-Layer Transitions (Modern Web Guidance)
-   @starting-style + transition-behavior: allow-discrete + overlay + fallback
-   12. Native Modal Dialog — Top-Layer Transitions (Modern Web Guidance)
-   -------------------------------------------------------------------------- */
-                                              .donate-dialog {
-                                                position: fixed;
-                                                inset: 0;
-                                                margin: auto;
-                                                width: min(calc(100% - (var(--page-gutter) * 1.5)), 36rem);
-                                                height: fit-content;
-                                                max-height: min(85dvh, 44rem);
-                                                padding: 0;
-                                                border: var(--rule-hair) solid var(--color-rule-2);
-                                                border-radius: var(--radius-sm);
-                                                background-color: var(--color-surface);
-                                                color: var(--color-ink);
-                                                box-shadow: var(--shadow-dialog);
-                                                overflow-y: auto;
-
-                                                /* Base (closed / exit) state */
-                                                opacity: 0;
-                                                transition-property: opacity, transform, display, overlay;
-                                                transition-duration: var(--dur-short);
-                                                transition-timing-function: var(--ease-in);
-                                                transition-behavior: allow-discrete;
-                                              }
-
-                                              @media (prefers-reduced-motion: no-preference) {
-                                                .donate-dialog {
-                                                  transform: scale(0.97) translateY(6px);
-                                                }
-                                              }
-
-                                              .donate-dialog::backdrop {
-                                                background-color: transparent;
-                                                transition-property: background-color, display, overlay;
-                                                transition-duration: var(--dur-short);
-                                                transition-timing-function: var(--ease-in);
-                                                transition-behavior: allow-discrete;
-                                              }
-
-                                              :is(.donate-dialog[open]):where(:not([data-closing])) {
-                                                opacity: 1;
-                                                transition-duration: var(--dur-long);
-                                                transition-timing-function: var(--ease-out);
-
-                                                @starting-style {
-                                                  opacity: 0;
-                                                }
-
-                                                @media (prefers-reduced-motion: no-preference) {
-                                                  transform: scale(1) translateY(0);
-
-                                                  @starting-style {
-                                                    transform: scale(0.97) translateY(6px);
-                                                  }
-                                                }
-
-                                                &::backdrop {
-                                                  background-color: var(--color-backdrop);
-                                                  transition-duration: var(--dur-long);
-                                                  transition-timing-function: var(--ease-out);
-
-                                                  @starting-style {
-                                                    background-color: transparent;
-                                                  }
-                                                }
-                                              }
-
-                                              @media (prefers-reduced-motion: reduce) {
-
-                                                .donate-dialog,
-                                                .donate-dialog::backdrop {
-                                                  transition-duration: 140ms;
-                                                }
-                                              }
-
-                                              .donate-dialog__inner {
-                                                padding: var(--space-xl);
-                                              }
-
-                                              @media (max-width: 39.99rem) {
-                                                .donate-dialog__inner {
-                                                  padding: var(--space-lg);
-                                                }
-                                              }
-
-                                              .donate-dialog__head {
-                                                display: flex;
-                                                align-items: flex-start;
-                                                justify-content: space-between;
-                                                gap: var(--space-md);
-                                                margin-block-end: var(--space-xs);
-                                              }
-
-                                              .donate-dialog__title {
-                                                margin: 0;
-                                                font-family: var(--font-display);
-                                                font-weight: 700;
-                                                font-style: normal;
-                                                font-size: var(--text-xl);
-                                                line-height: 1.18;
-                                                color: var(--color-ink);
-                                                overflow-wrap: anywhere;
-                                                min-width: 0;
-                                              }
-
-                                              .icon-close {
-                                                position: relative;
-                                                display: inline-grid;
-                                                place-items: center;
-                                                width: 44px;
-                                                height: 44px;
-                                                flex-shrink: 0;
-                                                margin-block-start: calc(var(--space-xs) * -1);
-                                                margin-inline-end: calc(var(--space-xs) * -1);
-                                                border: var(--rule-hair) solid transparent;
-                                                border-radius: var(--radius-sm);
-                                                background-color: transparent;
-                                                color: var(--color-muted);
-                                                cursor: pointer;
-                                                transition: background-color var(--dur-short) var(--ease-out);
-                                              }
-
-                                              @media (hover: hover) and (pointer: fine) {
-                                                .icon-close:hover {
-                                                  background-color: var(--color-paper-2);
-                                                }
-                                              }
-
-                                              .donate-dialog__program {
-                                                margin: 0 0 var(--space-md);
-                                                font-size: var(--text-sm);
-                                                font-weight: 500;
-                                                color: var(--color-accent);
-                                                letter-spacing: 0.03em;
-                                              }
-
-                                              .donate-dialog__copy {
-                                                margin: 0 0 var(--space-lg);
-                                                font-size: var(--text-base);
-                                                line-height: 1.64;
-                                                color: var(--color-ink-2);
-                                              }
-
-                                              .donate-dialog__facts {
-                                                margin: 0 0 var(--space-xl);
-                                                padding-block: var(--space-md);
-                                                border-block: var(--rule-hair) solid var(--color-rule);
-                                                display: flex;
-                                                flex-direction: column;
-                                                gap: var(--space-sm);
-                                              }
-
-                                              .donate-dialog__fact dt {
-                                                font-size: var(--text-xs);
-                                                letter-spacing: 0.08em;
-                                                text-transform: uppercase;
-                                                color: var(--color-muted);
-                                              }
-
-                                              .donate-dialog__fact dd {
-                                                margin: var(--space-3xs) 0 0;
-                                                font-size: var(--text-sm);
-                                                color: var(--color-ink);
-                                                overflow-wrap: anywhere;
-                                              }
-
-                                              .donate-dialog__actions {
-                                                display: flex;
-                                                flex-wrap: wrap;
-                                                align-items: center;
-                                                gap: var(--space-sm);
-                                              }
-
-                                              .copy-btn[data-state="copied"] {
-                                                border-color: var(--color-success);
-                                                color: var(--color-success);
-                                                background-color: var(--color-accent-soft);
-                                              }
+}

@@ -1,379 +1,610 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Phật Đảnh Bảo Vương Trust &amp; Charity — A Quiet Chronicle of Direct Relief</title>
-  <meta name="description" content="A full-screen editorial chronicle of Phật Đảnh Bảo Vương Trust &amp; Charity in Lương Sơn, Nha Trang, Vietnam — five pathways of direct medical care, rural scholarship, vegetarian hospitality, and seasonal relief.">
+  <meta name="description"
+    content="A full-screen editorial chronicle of Phật Đảnh Bảo Vương Trust &amp; Charity in Lương Sơn, Nha Trang, Vietnam — five pathways of direct medical care, rural scholarship, vegetarian hospitality, and seasonal relief.">
   <meta name="theme-color" content="#f5f1e8">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS v4 Browser Engine + Hallmark @theme OKLCH Token Mapping -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-surface:      oklch(98.2% 0.007 84);
+      --color-paper:        oklch(96.2% 0.011 84);
+      --color-paper-2:      oklch(93.2% 0.014 82);
+      --color-paper-3:      oklch(91.5% 0.014 80);
+      --color-rule:         oklch(83.5% 0.014 78);
+      --color-rule-2:       oklch(60.5% 0.014 74);
+      --color-ink:          oklch(20.5% 0.012 68);
+      --color-ink-2:        oklch(35.0% 0.012 70);
+      --color-muted:        oklch(42.5% 0.013 72);
+      --color-accent:       oklch(38.5% 0.118 156);
+      --color-accent-hover: oklch(32.5% 0.112 156);
+      --color-accent-ink:   oklch(97.2% 0.008 84);
+      --color-accent-soft:  oklch(92.4% 0.020 156);
+      --color-focus:        oklch(44.0% 0.165 156);
+      --color-error:        oklch(44.0% 0.155 26);
+      --color-success:      oklch(38.5% 0.118 156);
+      --color-hero-ink:     oklch(97.2% 0.008 84);
+      --color-hero-muted:   oklch(86.5% 0.012 80);
+      --color-hero-accent:  oklch(79.0% 0.105 156);
+      --color-hero-control: oklch(17.0% 0.014 68 / 0.68);
+      --color-hero-border:  oklch(96.2% 0.011 84 / 0.34);
+
+      --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", serif;
+      --font-body:    "Newsreader", "Iowan Old Style", serif;
+      --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+      --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in:      cubic-bezier(0.7, 0, 0.84, 0);
+      --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+    }
+  </style>
 
   <link rel="stylesheet" href="tokens-v3.css">
   <link rel="stylesheet" href="styles-v3.css">
 </head>
-<body id="top">
-  <a href="#main-content" class="skip-link visually-hidden">Skip to chronicle</a>
 
-  <!-- Scroll-driven reading progress thread -->
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+<body id="top" class="bg-paper text-ink-2 font-body antialiased selection:bg-accent-soft selection:text-ink">
+  <a href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:text-sm focus:rounded-xs">
+    Skip to chronicle
+  </a>
+
+  <!-- Scroll-driven celadon-jade reading progress thread -->
+  <div id="reading-progress" class="reading-progress fixed top-0 inset-x-0 h-[2px] bg-accent z-50 pointer-events-none"
+    aria-hidden="true"></div>
 
   <!-- N9 Edge-Aligned Minimal Navigation: Wordmark hard-left, single primary CTA hard-right -->
-  <header class="nav-edge" data-header>
-    <a class="wordmark" href="#top" aria-label="Phật Đảnh Bảo Vương Trust and Charity, return to top">
-      <svg class="wordmark__emblem" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.25"/>
-        <path d="M16 6 C18.8 11 19.8 15 16 22 C12.2 15 13.2 11 16 6 Z" fill="none" stroke="currentColor" stroke-width="1.25"/>
-        <path d="M16 22 C11 19.5 8 16 7.5 11.5 C11.5 13.2 14 16 16 22 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <path d="M16 22 C21 19.5 24 16 24.5 11.5 C20.5 13.2 18 16 16 22 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
-        <line x1="10" y1="24.5" x2="22" y2="24.5" stroke="currentColor" stroke-width="1.2"/>
+  <header
+    class="sticky top-0 z-30 h-[4.5rem] flex items-center justify-between gap-3 px-4 sm:px-8 lg:px-14 bg-paper border-b border-rule"
+    data-header>
+    <a class="inline-flex items-center gap-2.5 min-h-[44px] min-w-0 whitespace-nowrap text-ink no-underline" href="#top"
+      aria-label="Phật Đảnh Bảo Vương Trust and Charity, return to top">
+      <svg class="hidden min-[385px]:block shrink-0 text-accent" width="24" height="24" viewBox="0 0 32 32"
+        aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.25" />
+        <path d="M16 6 C18.8 11 19.8 15 16 22 C12.2 15 13.2 11 16 6 Z" fill="none" stroke="currentColor"
+          stroke-width="1.25" />
+        <path d="M16 22 C11 19.5 8 16 7.5 11.5 C11.5 13.2 14 16 16 22 Z" fill="none" stroke="currentColor"
+          stroke-width="1.2" />
+        <path d="M16 22 C21 19.5 24 16 24.5 11.5 C20.5 13.2 18 16 16 22 Z" fill="none" stroke="currentColor"
+          stroke-width="1.2" />
+        <line x1="10" y1="24.5" x2="22" y2="24.5" stroke="currentColor" stroke-width="1.2" />
       </svg>
-      <span class="wordmark__name" lang="vi">Phật Đảnh Bảo Vương</span>
+      <span
+        class="font-display font-bold not-italic text-lg sm:text-xl tracking-tight leading-none text-ink whitespace-nowrap"
+        lang="vi">
+        Phật Đảnh Bảo Vương
+      </span>
     </a>
 
     <button
-      class="btn btn--accent"
-      type="button"
-      command="show-modal"
-      commandfor="donate-dialog"
-      data-open-donate
-    >
+      class="inline-flex items-center justify-center min-h-[44px] px-3.5 sm:px-6 rounded-xs border border-accent bg-accent text-accent-ink font-body text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-accent-hover hover:border-accent-hover active:translate-y-px disabled:opacity-50 disabled:cursor-not-allowed"
+      type="button" command="show-modal" commandfor="donate-dialog" data-open-donate>
       Support a program
     </button>
   </header>
 
-  <!-- Quiet Chapter Progress Rail (desktop >= 60rem) -->
-  <nav class="chapter-rail" aria-label="Story chapters" data-chapter-rail>
-    <a class="chapter-rail__dot" href="#opening" data-rail-target="opening" aria-label="Chapter 1: Opening" aria-current="true">
-      <span class="chapter-rail__tick" aria-hidden="true"></span>
-      <span class="chapter-rail__label">Opening</span>
+  <!-- Quiet Right-Edge Chapter Rail (desktop >= xl) -->
+  <nav class="chapter-rail hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-20 flex-col items-end gap-1"
+    aria-label="Story chapters" data-chapter-rail>
+    <a class="chapter-rail__dot inline-flex flex-row-reverse items-center gap-2 min-h-[28px] px-1 text-muted whitespace-nowrap no-underline"
+      href="#opening" data-rail-target="opening" aria-label="Chapter 1: Opening" aria-current="true">
+      <span class="chapter-rail__tick block w-3.5 h-[2px] bg-rule-2" aria-hidden="true"></span>
+      <span class="chapter-rail__label text-xs tracking-wider pointer-events-none">Opening</span>
     </a>
-    <a class="chapter-rail__dot" href="#vow" data-rail-target="vow" aria-label="Chapter 2: The Vow">
-      <span class="chapter-rail__tick" aria-hidden="true"></span>
-      <span class="chapter-rail__label">The Vow</span>
+    <a class="chapter-rail__dot inline-flex flex-row-reverse items-center gap-2 min-h-[28px] px-1 text-muted whitespace-nowrap no-underline"
+      href="#vow" data-rail-target="vow" aria-label="Chapter 2: The Vow">
+      <span class="chapter-rail__tick block w-3.5 h-[2px] bg-rule-2" aria-hidden="true"></span>
+      <span class="chapter-rail__label text-xs tracking-wider pointer-events-none">The Vow</span>
     </a>
-    <a class="chapter-rail__dot" href="#pathway-1" data-rail-target="pathway-1" aria-label="Chapter 3: Sanctuary Care">
-      <span class="chapter-rail__tick" aria-hidden="true"></span>
-      <span class="chapter-rail__label">I · Care</span>
+    <a class="chapter-rail__dot inline-flex flex-row-reverse items-center gap-2 min-h-[28px] px-1 text-muted whitespace-nowrap no-underline"
+      href="#pathway-1" data-rail-target="pathway-1" aria-label="Chapter 3: Sanctuary Care">
+      <span class="chapter-rail__tick block w-3.5 h-[2px] bg-rule-2" aria-hidden="true"></span>
+      <span class="chapter-rail__label text-xs tracking-wider pointer-events-none">I · Care</span>
     </a>
-    <a class="chapter-rail__dot" href="#pathway-2" data-rail-target="pathway-2" aria-label="Chapter 4: Rural Scholars">
-      <span class="chapter-rail__tick" aria-hidden="true"></span>
-      <span class="chapter-rail__label">II · Scholars</span>
+    <a class="chapter-rail__dot inline-flex flex-row-reverse items-center gap-2 min-h-[28px] px-1 text-muted whitespace-nowrap no-underline"
+      href="#pathway-2" data-rail-target="pathway-2" aria-label="Chapter 4: Rural Scholars">
+      <span class="chapter-rail__tick block w-3.5 h-[2px] bg-rule-2" aria-hidden="true"></span>
+      <span class="chapter-rail__label text-xs tracking-wider pointer-events-none">II · Scholars</span>
     </a>
-    <a class="chapter-rail__dot" href="#pathway-3" data-rail-target="pathway-3" aria-label="Chapter 5: Highland Relief">
-      <span class="chapter-rail__tick" aria-hidden="true"></span>
-      <span class="chapter-rail__label">III · Relief</span>
+    <a class="chapter-rail__dot inline-flex flex-row-reverse items-center gap-2 min-h-[28px] px-1 text-muted whitespace-nowrap no-underline"
+      href="#pathway-3" data-rail-target="pathway-3" aria-label="Chapter 5: Highland Relief">
+      <span class="chapter-rail__tick block w-3.5 h-[2px] bg-rule-2" aria-hidden="true"></span>
+      <span class="chapter-rail__label text-xs tracking-wider pointer-events-none">III · Relief</span>
     </a>
-    <a class="chapter-rail__dot" href="#pathway-4" data-rail-target="pathway-4" aria-label="Chapter 6: Kitchen and Water">
-      <span class="chapter-rail__tick" aria-hidden="true"></span>
-      <span class="chapter-rail__label">IV–V · Community</span>
+    <a class="chapter-rail__dot inline-flex flex-row-reverse items-center gap-2 min-h-[28px] px-1 text-muted whitespace-nowrap no-underline"
+      href="#pathway-4" data-rail-target="pathway-4" aria-label="Chapter 6: Community Pathways">
+      <span class="chapter-rail__tick block w-3.5 h-[2px] bg-rule-2" aria-hidden="true"></span>
+      <span class="chapter-rail__label text-xs tracking-wider pointer-events-none">IV–V · Community</span>
     </a>
-    <a class="chapter-rail__dot" href="#charter" data-rail-target="charter" aria-label="Chapter 7: Charter">
-      <span class="chapter-rail__tick" aria-hidden="true"></span>
-      <span class="chapter-rail__label">Charter</span>
+    <a class="chapter-rail__dot inline-flex flex-row-reverse items-center gap-2 min-h-[28px] px-1 text-muted whitespace-nowrap no-underline"
+      href="#charter" data-rail-target="charter" aria-label="Chapter 7: Charter">
+      <span class="chapter-rail__tick block w-3.5 h-[2px] bg-rule-2" aria-hidden="true"></span>
+      <span class="chapter-rail__label text-xs tracking-wider pointer-events-none">Charter</span>
     </a>
-    <a class="chapter-rail__dot" href="#ledger" data-rail-target="ledger" aria-label="Chapter 8: Public Record">
-      <span class="chapter-rail__tick" aria-hidden="true"></span>
-      <span class="chapter-rail__label">Public Record</span>
+    <a class="chapter-rail__dot inline-flex flex-row-reverse items-center gap-2 min-h-[28px] px-1 text-muted whitespace-nowrap no-underline"
+      href="#ledger" data-rail-target="ledger" aria-label="Chapter 8: Public Record">
+      <span class="chapter-rail__tick block w-3.5 h-[2px] bg-rule-2" aria-hidden="true"></span>
+      <span class="chapter-rail__label text-xs tracking-wider pointer-events-none">Public Record</span>
     </a>
-    <a class="chapter-rail__dot" href="#participate" data-rail-target="participate" aria-label="Chapter 9: Participate">
-      <span class="chapter-rail__tick" aria-hidden="true"></span>
-      <span class="chapter-rail__label">Participate</span>
+    <a class="chapter-rail__dot inline-flex flex-row-reverse items-center gap-2 min-h-[28px] px-1 text-muted whitespace-nowrap no-underline"
+      href="#participate" data-rail-target="participate" aria-label="Chapter 9: Participate">
+      <span class="chapter-rail__tick block w-3.5 h-[2px] bg-rule-2" aria-hidden="true"></span>
+      <span class="chapter-rail__label text-xs tracking-wider pointer-events-none">Participate</span>
     </a>
   </nav>
 
   <main id="main-content" tabindex="-1">
-    <article class="chronicle">
+    <article>
 
-      <!-- Screen 01: Opening — H5 Letter Opening + Sanctuary Plate -->
-      <section id="opening" class="story-screen story-screen--paper" data-screen aria-labelledby="story-title">
-        <div class="screen-frame screen-frame--split">
-          <div class="screen-copy">
-            <p class="opening-dateline" data-anim="rise" style="--step: 0">
-              <span>Lương Sơn, Nha Trang</span>
-              <span aria-hidden="true">&middot;</span>
-              <span class="folio-stamp">Before dawn</span>
-            </p>
+      <!-- Screen 01: Full-Screen Hero Carousel (3 Documentary Scenes, Native Scroll-Snap + Looping) -->
+      <section id="opening"
+        class="story-screen relative h-[calc(100dvh-4.5rem)] min-h-[30rem] bg-ink border-b border-rule overflow-hidden"
+        data-screen data-hero-carousel role="region" aria-roledescription="carousel"
+        aria-label="Sanctuary chronicle scenes">
+        <!-- Prev/Next controls placed before the track in DOM order (Modern Web Guidance) -->
+        <div
+          class="hero-carousel__controls pointer-events-none absolute right-4 bottom-4 z-20 flex items-center gap-2 md:inset-x-0 md:right-auto md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:justify-between md:px-5 lg:px-8">
+          <button type="button" data-direction="previous" aria-label="Previous slide"
+            class="pointer-events-auto inline-grid place-items-center w-11 h-11 rounded-xs border border-hero-border bg-hero-control text-hero-ink cursor-pointer transition-colors duration-200 hover:bg-ink active:translate-y-px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <button type="button" data-direction="next" aria-label="Next slide"
+            class="pointer-events-auto inline-grid place-items-center w-11 h-11 rounded-xs border border-hero-border bg-hero-control text-hero-ink cursor-pointer transition-colors duration-200 hover:bg-ink active:translate-y-px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
 
-            <h1 id="story-title" class="chronicle__title" data-anim="rise" style="--step: 1">
-              Quiet hands along the coast.
-            </h1>
+        <!-- Horizontally scrollable snap track -->
+        <div class="hero-carousel__track h-full" tabindex="0" role="group" aria-label="Slides"
+          data-carousel-track>
+          <!-- Slide 1 of 3 -->
+          <div class="hero-carousel__slide relative h-full w-full flex items-end lg:items-center"
+            role="group" aria-roledescription="slide" aria-label="1 of 3"
+            data-marker-name="Go to slide 1: Morning sanctuary preparation" data-active="true">
+            <img src="assets/hero-sanctuary.jpg"
+              alt="Monastics preparing woven baskets of rice and wrapped care parcels on wooden tables beside a stone lotus basin at the mountain sanctuary"
+              width="1376" height="768" fetchpriority="high"
+              class="absolute inset-0 w-full h-full object-cover object-center">
+            <div class="hero-carousel__scrim absolute inset-0" aria-hidden="true"></div>
 
-            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+            <div
+              class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 md:px-20 lg:px-24 xl:pr-32 pt-10 pb-20 sm:pb-24 lg:py-16">
+              <div class="max-w-[46ch]">
+                <p class="flex flex-wrap items-baseline gap-2 mb-3 text-sm text-hero-muted" data-slide-anim
+                  style="--step: 0">
+                  <span>Lương Sơn, Nha Trang</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span class="font-mono text-xs uppercase tracking-[0.1em] text-hero-muted tabular-nums">Plate 01</span>
+                </p>
 
-            <p class="chronicle__lede" data-anim="rise" style="--step: 2">
-              On the mountain veranda in Vĩnh Lương, the work begins before traffic reaches the coastal road. Woven baskets of rice are weighed by hand, cotton blankets are folded into linen parcels, and household names are written in ink.
-            </p>
+                <h1 id="story-title"
+                  class="font-display font-bold not-italic text-[length:clamp(2.4rem,4.4vw+0.9rem,4.5rem)] leading-[1.06] tracking-[-0.025em] text-hero-ink max-w-[15ch] [overflow-wrap:anywhere] min-w-0"
+                  data-slide-anim style="--step: 1">
+                  Quiet hands along the coast.
+                </h1>
 
-            <div class="screen-actions" data-anim="rise" style="--step: 3">
-              <button
-                class="btn btn--accent"
-                type="button"
-                command="show-modal"
-                commandfor="donate-dialog"
-                data-open-donate
-              >
-                Support a program
-              </button>
-              <a class="text-action" href="#vow">Begin the story &darr;</a>
+                <span class="block w-14 h-px bg-hero-accent my-5" data-slide-anim style="--step: 2"
+                  aria-hidden="true"></span>
+
+                <div class="flex flex-wrap items-center gap-x-7 gap-y-3" data-slide-anim style="--step: 2">
+                  <button
+                    class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-xs border border-paper bg-paper text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper-2 active:translate-y-px"
+                    type="button" command="show-modal" commandfor="donate-dialog" data-open-donate>
+                    Support a program
+                  </button>
+                  <a class="inline-flex items-center min-h-[44px] text-sm font-medium leading-none text-hero-ink underline underline-offset-4 decoration-1 whitespace-nowrap transition-colors duration-200 hover:text-hero-accent"
+                    href="#vow">
+                    Begin the story &darr;
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
-          <figure class="story-plate" data-anim="plate" style="--step: 2">
-            <img
-              src="assets/hero-sanctuary.jpg"
-              alt="Monastics preparing woven baskets of rice and wrapped care parcels on wooden tables beside a stone lotus basin at the mountain sanctuary"
-              width="1376"
-              height="768"
-              fetchpriority="high"
-            >
-            <figcaption class="story-plate__caption">
-              <span>Morning parcel preparation along the timber veranda, Vĩnh Lương.</span>
-              <span class="folio-stamp">Plate 01</span>
-            </figcaption>
-          </figure>
+          <!-- Slide 2 of 3 -->
+          <div class="hero-carousel__slide relative h-full w-full flex items-end lg:items-center"
+            role="group" aria-roledescription="slide" aria-label="2 of 3"
+            data-marker-name="Go to slide 2: Sanctuary care and medical assistance">
+            <img src="assets/program-compassion-care.jpg"
+              alt="Woven bamboo trays holding folded cotton blankets, linen care parcels, herbal tea bundles, and fresh fruit arranged inside a timber pavilion"
+              width="1200" height="896" class="absolute inset-0 w-full h-full object-cover object-center">
+            <div class="hero-carousel__scrim absolute inset-0" aria-hidden="true"></div>
+
+            <div
+              class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 md:px-20 lg:px-24 xl:pr-32 pt-10 pb-20 sm:pb-24 lg:py-16">
+              <div class="max-w-[46ch]">
+                <p class="flex flex-wrap items-baseline gap-2 mb-3 text-sm text-hero-muted" data-slide-anim
+                  style="--step: 0">
+                  <span>Khánh Hòa &amp; Central Coast</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span class="font-mono text-xs uppercase tracking-[0.1em] text-hero-muted tabular-nums">Plate 02</span>
+                </p>
+
+                <p class="font-display font-bold not-italic text-[length:clamp(2.4rem,4.4vw+0.9rem,4.5rem)] leading-[1.06] tracking-[-0.025em] text-hero-ink max-w-[16ch] [overflow-wrap:anywhere] min-w-0"
+                  data-slide-anim style="--step: 1">
+                  Dignified care at the threshold.
+                </p>
+
+                <span class="block w-14 h-px bg-hero-accent my-5" data-slide-anim style="--step: 2"
+                  aria-hidden="true"></span>
+
+                <div class="flex flex-wrap items-center gap-x-7 gap-y-3" data-slide-anim style="--step: 2">
+                  <button
+                    class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-xs border border-paper bg-paper text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper-2 active:translate-y-px"
+                    type="button" command="show-modal" commandfor="donate-dialog" data-open-donate
+                    data-program="Sanctuary Care &amp; Medical Assistance">
+                    Support care parcels
+                  </button>
+                  <a class="inline-flex items-center min-h-[44px] text-sm font-medium leading-none text-hero-ink underline underline-offset-4 decoration-1 whitespace-nowrap transition-colors duration-200 hover:text-hero-accent"
+                    href="#pathway-1">
+                    Read pathway I &darr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 of 3 -->
+          <div class="hero-carousel__slide relative h-full w-full flex items-end lg:items-center"
+            role="group" aria-roledescription="slide" aria-label="3 of 3"
+            data-marker-name="Go to slide 3: Rural scholars and study verandas">
+            <img src="assets/program-scholars.jpg"
+              alt="Sunlit wooden study veranda with red-lacquered timber pillars, rolled bamboo blinds, stacked notebooks, pencils, and woven satchels overlooking highland hills"
+              width="1200" height="896" class="absolute inset-0 w-full h-full object-cover object-center">
+            <div class="hero-carousel__scrim absolute inset-0" aria-hidden="true"></div>
+
+            <div
+              class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 md:px-20 lg:px-24 xl:pr-32 pt-10 pb-20 sm:pb-24 lg:py-16">
+              <div class="max-w-[46ch]">
+                <p class="flex flex-wrap items-baseline gap-2 mb-3 text-sm text-hero-muted" data-slide-anim
+                  style="--step: 0">
+                  <span>Rural &amp; Highland Youth</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span class="font-mono text-xs uppercase tracking-[0.1em] text-hero-muted tabular-nums">Plate 03</span>
+                </p>
+
+                <p class="font-display font-bold not-italic text-[length:clamp(2.4rem,4.4vw+0.9rem,4.5rem)] leading-[1.06] tracking-[-0.025em] text-hero-ink max-w-[16ch] [overflow-wrap:anywhere] min-w-0"
+                  data-slide-anim style="--step: 1">
+                  Uninterrupted terms for rural scholars.
+                </p>
+
+                <span class="block w-14 h-px bg-hero-accent my-5" data-slide-anim style="--step: 2"
+                  aria-hidden="true"></span>
+
+                <div class="flex flex-wrap items-center gap-x-7 gap-y-3" data-slide-anim style="--step: 2">
+                  <button
+                    class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-xs border border-paper bg-paper text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper-2 active:translate-y-px"
+                    type="button" command="show-modal" commandfor="donate-dialog" data-open-donate
+                    data-program="Rural Scholars &amp; Study Verandas">
+                    Sponsor a term kit
+                  </button>
+                  <a class="inline-flex items-center min-h-[44px] text-sm font-medium leading-none text-hero-ink underline underline-offset-4 decoration-1 whitespace-nowrap transition-colors duration-200 hover:text-hero-accent"
+                    href="#pathway-2">
+                    Read pathway II &darr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visually hidden polite status region (announced only after user-initiated settle) -->
+        <p class="sr-only" role="status" aria-live="polite" data-carousel-status></p>
+
+        <!-- Bottom marker & folio bar -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-6 z-20 px-5 sm:px-10 md:px-20 lg:px-24">
+          <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+            <nav class="pointer-events-auto flex items-center gap-1" aria-label="Choose a slide" data-carousel-markers>
+            </nav>
+            <span class="hidden md:inline-block font-mono text-xs tracking-[0.1em] text-hero-muted tabular-nums"
+              data-carousel-counter aria-hidden="true">01 / 03</span>
+          </div>
         </div>
       </section>
 
-      <!-- Screen 02: The Vow — Meditative Editorial Interlude -->
-      <section id="vow" class="story-screen story-screen--linen" data-screen aria-labelledby="vow-heading">
-        <div class="screen-frame screen-frame--prose">
-          <p class="folio-stamp" data-anim="rise" style="--step: 0">The Vow</p>
+      <!-- Screen 02: The Vow — Full-Screen Meditative Editorial Chapter -->
+      <section id="vow"
+        class="story-screen min-h-[calc(100dvh-4.5rem)] grid content-center bg-paper-2 border-b border-rule px-4 sm:px-8 lg:px-14 xl:pr-24 py-16 lg:py-24"
+        data-screen aria-labelledby="vow-heading">
+        <div class="w-full max-w-[62ch] lg:ml-[clamp(0rem,8vw,8.5rem)]">
+          <p class="font-mono text-xs uppercase tracking-[0.1em] text-muted tabular-nums mb-3" data-anim="rise"
+            style="--step: 0">
+            The Vow
+          </p>
 
-          <h2 id="vow-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+          <h2 id="vow-heading"
+            class="font-display font-bold not-italic text-[length:clamp(1.9rem,2.5vw+1rem,2.85rem)] leading-[1.14] tracking-[-0.02em] text-ink [overflow-wrap:anywhere] min-w-0"
+            data-anim="rise" style="--step: 1">
             Why stillness comes before relief
           </h2>
 
-          <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+          <span class="block w-16 h-px bg-accent my-6" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
 
-          <p class="chronicle__prose chronicle__prose--lead" data-anim="rise" style="--step: 2">
-            Phật Đảnh Bảo Vương Trust &amp; Charity was formed around a single monastic conviction: compassion should travel the shortest possible distance between an offering and the household that needs it.
+          <p class="text-lg sm:text-xl leading-[1.62] text-ink mb-5" data-anim="rise" style="--step: 2">
+            Phật Đảnh Bảo Vương Trust &amp; Charity was formed around a single monastic conviction: compassion should
+            travel the shortest possible distance between an offering and the household that needs it.
           </p>
 
-          <p class="chronicle__prose" data-anim="rise" style="--step: 3">
-            In Central Vietnam, hardship rarely arrives loudly. It settles into the quiet weeks after a hospital discharge, the weeks before a school term when a family cannot spare the price of notebooks, or the autumn evenings when rain closes mountain footpaths. Before distributing a single parcel, our stewards <em>listen</em>&mdash;speaking with hamlet elders, clinics, and teachers so every gift arrives with dignity intact.
+          <p class="text-[1.0625rem] leading-[1.75] text-ink-2" data-anim="rise" style="--step: 3">
+            In Central Vietnam, hardship rarely arrives loudly. It settles into the quiet weeks after a hospital
+            discharge, the weeks before a school term when a family cannot spare the price of notebooks, or the autumn
+            evenings when rain closes mountain footpaths. Before distributing a single parcel, our stewards
+            <em>listen</em>&mdash;speaking with hamlet elders, clinics, and teachers so every gift arrives with dignity
+            intact.
           </p>
 
-          <div class="screen-actions" data-anim="rise" style="--step: 4">
-            <a class="text-action" href="#pathway-1">Continue to the five pathways &darr;</a>
+          <div class="mt-8" data-anim="rise" style="--step: 4">
+            <a class="inline-flex items-center min-h-[44px] text-sm font-medium leading-none text-accent underline underline-offset-4 decoration-1 whitespace-nowrap transition-colors duration-200 hover:text-accent-hover"
+              href="#pathway-1">
+              Continue to the five pathways &darr;
+            </a>
           </div>
         </div>
       </section>
 
       <!-- Screen 03: Sample Program I — Sanctuary Care & Medical Assistance -->
-      <section id="pathway-1" class="story-screen story-screen--paper" data-screen aria-labelledby="p1-heading">
-        <div class="screen-frame screen-frame--split">
-          <div class="screen-copy">
-            <p class="pathway-index" data-anim="rise" style="--step: 0">I</p>
-            <h2 id="p1-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+      <section id="pathway-1"
+        class="story-screen min-h-[calc(100dvh-4.5rem)] grid content-center bg-paper border-b border-rule px-4 sm:px-8 lg:px-14 xl:pr-24 py-16 lg:py-24"
+        data-screen aria-labelledby="p1-heading">
+        <div
+          class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] items-center gap-10 lg:gap-16">
+          <div class="min-w-0">
+            <p class="font-display font-bold not-italic text-xl tracking-[0.14em] text-accent" data-anim="rise"
+              style="--step: 0">I</p>
+            <h2 id="p1-heading"
+              class="font-display font-bold not-italic text-[length:clamp(1.85rem,2.4vw+1rem,2.75rem)] leading-[1.14] tracking-[-0.02em] text-ink mt-1.5 [overflow-wrap:anywhere] min-w-0"
+              data-anim="rise" style="--step: 1">
               Sanctuary Care &amp; Medical Assistance
             </h2>
-            <p class="pathway-scope" data-anim="rise" style="--step: 1">
+            <p class="text-sm text-muted tracking-wide mt-2" data-anim="rise" style="--step: 1">
               Ongoing &middot; Khánh Hòa &amp; Central Coast
             </p>
-            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
-            <p class="chronicle__prose" data-anim="rise" style="--step: 2">
-              Solitary elders and working households facing sudden hospital expenses receive direct medical stipends, folded cotton blankets, herbal teas, and monthly rice provisions packed on the monastery veranda and carried directly to their doors.
+            <span class="block w-16 h-px bg-accent my-6" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+            <p class="text-[1.0625rem] leading-[1.75] text-ink-2 max-w-[58ch]" data-anim="rise" style="--step: 2">
+              Solitary elders and working households facing sudden hospital expenses receive direct medical stipends,
+              folded cotton blankets, herbal teas, and monthly rice provisions packed on the monastery veranda and
+              carried directly to their doors.
             </p>
-            <div class="screen-actions" data-anim="rise" style="--step: 3">
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3 mt-8" data-anim="rise" style="--step: 3">
               <button
-                class="cta-chip"
-                type="button"
-                command="show-modal"
-                commandfor="donate-dialog"
-                data-open-donate
-                data-program="Sanctuary Care &amp; Medical Assistance"
-              >
+                class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xs border border-rule-2 bg-transparent text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper-2 active:translate-y-px"
+                type="button" command="show-modal" commandfor="donate-dialog" data-open-donate
+                data-program="Sanctuary Care &amp; Medical Assistance">
                 Support this program &rarr;
               </button>
-              <a class="text-action" href="#pathway-2">Next pathway &darr;</a>
+              <a class="inline-flex items-center min-h-[44px] text-sm font-medium leading-none text-accent underline underline-offset-4 decoration-1 whitespace-nowrap transition-colors duration-200 hover:text-accent-hover"
+                href="#pathway-2">
+                Next pathway &darr;
+              </a>
             </div>
           </div>
 
-          <figure class="story-plate" data-anim="plate" style="--step: 2">
-            <img
-              src="assets/program-compassion-care.jpg"
+          <figure class="min-w-0" data-anim="plate" style="--step: 2">
+            <img src="assets/program-compassion-care.jpg"
               alt="Woven bamboo trays holding folded cotton blankets, linen care parcels, herbal tea bundles, and fresh fruit arranged inside a timber pavilion"
-              width="1200"
-              height="896"
-              loading="lazy"
-            >
-            <figcaption class="story-plate__caption">
+              width="1200" height="896" loading="lazy" class="w-full h-auto border border-rule bg-paper-2">
+            <figcaption
+              class="flex flex-wrap items-baseline justify-between gap-2 mt-3 text-sm leading-snug text-muted">
               <span>Linen-wrapped staples, cotton blankets, and herbal infusions for elder visits.</span>
-              <span class="folio-stamp">Plate 02</span>
+              <span class="font-mono text-xs uppercase tracking-[0.1em] tabular-nums">Plate 02</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
       <!-- Screen 04: Sample Program II — Rural Scholars & Study Verandas -->
-      <section id="pathway-2" class="story-screen story-screen--linen" data-screen aria-labelledby="p2-heading">
-        <div class="screen-frame screen-frame--split screen-frame--reverse">
-          <figure class="story-plate" data-anim="plate" style="--step: 1">
-            <img
-              src="assets/program-scholars.jpg"
+      <section id="pathway-2"
+        class="story-screen min-h-[calc(100dvh-4.5rem)] grid content-center bg-paper-2 border-b border-rule px-4 sm:px-8 lg:px-14 xl:pr-24 py-16 lg:py-24"
+        data-screen aria-labelledby="p2-heading">
+        <div
+          class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-center gap-10 lg:gap-16">
+          <figure class="min-w-0 order-2 lg:order-1" data-anim="plate" style="--step: 2">
+            <img src="assets/program-scholars.jpg"
               alt="Sunlit wooden study veranda with red-lacquered timber pillars, rolled bamboo blinds, stacked notebooks, pencils, and woven satchels overlooking highland hills"
-              width="1200"
-              height="896"
-              loading="lazy"
-            >
-            <figcaption class="story-plate__caption">
+              width="1200" height="896" loading="lazy" class="w-full h-auto border border-rule bg-paper">
+            <figcaption
+              class="flex flex-wrap items-baseline justify-between gap-2 mt-3 text-sm leading-snug text-muted">
               <span>Term study satchels and blank notebooks assembled ahead of opening bell.</span>
-              <span class="folio-stamp">Plate 03</span>
+              <span class="font-mono text-xs uppercase tracking-[0.1em] tabular-nums">Plate 03</span>
             </figcaption>
           </figure>
 
-          <div class="screen-copy">
-            <p class="pathway-index" data-anim="rise" style="--step: 0">II</p>
-            <h2 id="p2-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+          <div class="min-w-0 order-1 lg:order-2">
+            <p class="font-display font-bold not-italic text-xl tracking-[0.14em] text-accent" data-anim="rise"
+              style="--step: 0">II</p>
+            <h2 id="p2-heading"
+              class="font-display font-bold not-italic text-[length:clamp(1.85rem,2.4vw+1rem,2.75rem)] leading-[1.14] tracking-[-0.02em] text-ink mt-1.5 [overflow-wrap:anywhere] min-w-0"
+              data-anim="rise" style="--step: 1">
               Rural Scholars &amp; Study Verandas
             </h2>
-            <p class="pathway-scope" data-anim="rise" style="--step: 1">
+            <p class="text-sm text-muted tracking-wide mt-2" data-anim="rise" style="--step: 1">
               Academic Year &middot; Rural &amp; Highland Youth
             </p>
-            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
-            <p class="chronicle__prose" data-anim="rise" style="--step: 2">
-              A child should never leave school over the price of paper or a bicycle chain. Before each term opens, the Trust coordinates with primary and middle-school teachers to equip orphaned pupils and children from remote farming hamlets with notebooks, uniforms, bicycles, and quiet tuition support.
+            <span class="block w-16 h-px bg-accent my-6" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+            <p class="text-[1.0625rem] leading-[1.75] text-ink-2 max-w-[58ch]" data-anim="rise" style="--step: 2">
+              A child should never leave school over the price of paper or a bicycle chain. Before each term opens, the
+              Trust coordinates with primary and middle-school teachers to equip orphaned pupils and children from
+              remote farming hamlets with notebooks, uniforms, bicycles, and quiet tuition support.
             </p>
-            <div class="screen-actions" data-anim="rise" style="--step: 3">
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3 mt-8" data-anim="rise" style="--step: 3">
               <button
-                class="cta-chip"
-                type="button"
-                command="show-modal"
-                commandfor="donate-dialog"
-                data-open-donate
-                data-program="Rural Scholars &amp; Study Verandas"
-              >
+                class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xs border border-rule-2 bg-transparent text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper active:translate-y-px"
+                type="button" command="show-modal" commandfor="donate-dialog" data-open-donate
+                data-program="Rural Scholars &amp; Study Verandas">
                 Support this program &rarr;
               </button>
-              <a class="text-action" href="#pathway-3">Next pathway &darr;</a>
+              <a class="inline-flex items-center min-h-[44px] text-sm font-medium leading-none text-accent underline underline-offset-4 decoration-1 whitespace-nowrap transition-colors duration-200 hover:text-accent-hover"
+                href="#pathway-3">
+                Next pathway &darr;
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Screen 05: Sample Program III — Emergency Storm & Highland Relief -->
-      <section id="pathway-3" class="story-screen story-screen--paper" data-screen aria-labelledby="p3-heading">
-        <div class="screen-frame screen-frame--split">
-          <div class="screen-copy">
-            <p class="pathway-index" data-anim="rise" style="--step: 0">III</p>
-            <h2 id="p3-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+      <section id="pathway-3"
+        class="story-screen min-h-[calc(100dvh-4.5rem)] grid content-center bg-paper border-b border-rule px-4 sm:px-8 lg:px-14 xl:pr-24 py-16 lg:py-24"
+        data-screen aria-labelledby="p3-heading">
+        <div
+          class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] items-center gap-10 lg:gap-16">
+          <div class="min-w-0">
+            <p class="font-display font-bold not-italic text-xl tracking-[0.14em] text-accent" data-anim="rise"
+              style="--step: 0">III</p>
+            <h2 id="p3-heading"
+              class="font-display font-bold not-italic text-[length:clamp(1.85rem,2.4vw+1rem,2.75rem)] leading-[1.14] tracking-[-0.02em] text-ink mt-1.5 [overflow-wrap:anywhere] min-w-0"
+              data-anim="rise" style="--step: 1">
               Emergency Storm &amp; Highland Relief
             </h2>
-            <p class="pathway-scope" data-anim="rise" style="--step: 1">
+            <p class="text-sm text-muted tracking-wide mt-2" data-anim="rise" style="--step: 1">
               Seasonal Response &middot; Central Highlands
             </p>
-            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
-            <p class="chronicle__prose" data-anim="rise" style="--step: 2">
-              When autumn typhoons and highland rains cut off mountain roads, volunteer convoys depart directly from Lương Sơn carrying dry grain, potable water, waterproof shelter sheeting, and immediate household recovery grants&mdash;documented step by step on the Trust&rsquo;s public channel.
+            <span class="block w-16 h-px bg-accent my-6" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+            <p class="text-[1.0625rem] leading-[1.75] text-ink-2 max-w-[58ch]" data-anim="rise" style="--step: 2">
+              When autumn typhoons and highland rains cut off mountain roads, volunteer convoys depart directly from
+              Lương Sơn carrying dry grain, potable water, waterproof shelter sheeting, and immediate household recovery
+              grants&mdash;documented step by step on the Trust&rsquo;s public channel.
             </p>
-            <div class="screen-actions" data-anim="rise" style="--step: 3">
+            <div class="flex flex-wrap items-center gap-x-7 gap-y-3 mt-8" data-anim="rise" style="--step: 3">
               <button
-                class="cta-chip"
-                type="button"
-                command="show-modal"
-                commandfor="donate-dialog"
-                data-open-donate
-                data-program="Emergency Storm &amp; Highland Relief"
-              >
+                class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xs border border-rule-2 bg-transparent text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper-2 active:translate-y-px"
+                type="button" command="show-modal" commandfor="donate-dialog" data-open-donate
+                data-program="Emergency Storm &amp; Highland Relief">
                 Support this program &rarr;
               </button>
-              <a class="text-action" href="#pathway-4">Next pathways &darr;</a>
+              <a class="inline-flex items-center min-h-[44px] text-sm font-medium leading-none text-accent underline underline-offset-4 decoration-1 whitespace-nowrap transition-colors duration-200 hover:text-accent-hover"
+                href="#pathway-4">
+                Next pathways &darr;
+              </a>
             </div>
           </div>
 
-          <figure class="story-plate" data-anim="plate" style="--step: 2">
-            <svg class="relief-diagram" viewBox="0 0 640 360" role="img" aria-label="Four-stage direct relief route from Lương Sơn Sanctuary through packing and volunteer convoy to commune hand-off">
-              <rect x="0" y="0" width="640" height="360" class="diagram__bg"/>
-              <path d="M 28 286 Q 165 212 310 250 T 612 192" fill="none" class="diagram__contour"/>
-              <path d="M 28 314 Q 190 245 340 282 T 612 228" fill="none" class="diagram__contour"/>
-              <path d="M 28 338 Q 220 278 368 308 T 612 266" fill="none" class="diagram__contour"/>
-              <path d="M 84 218 C 178 154, 260 156, 322 184 C 384 212, 466 154, 554 114" fill="none" class="diagram__route"/>
+          <figure class="min-w-0" data-anim="plate" style="--step: 2">
+            <svg class="w-full h-auto border border-rule bg-paper-2" viewBox="0 0 640 360" role="img"
+              aria-label="Four-stage direct relief route from Lương Sơn Sanctuary through packing and volunteer convoy to commune hand-off">
+              <rect x="0" y="0" width="640" height="360" class="diagram__bg" />
+              <path d="M 28 286 Q 165 212 310 250 T 612 192" fill="none" class="diagram__contour" />
+              <path d="M 28 314 Q 190 245 340 282 T 612 228" fill="none" class="diagram__contour" />
+              <path d="M 28 338 Q 220 278 368 308 T 612 266" fill="none" class="diagram__contour" />
+              <path d="M 84 218 C 178 154, 260 156, 322 184 C 384 212, 466 154, 554 114" fill="none"
+                class="diagram__route" />
               <g>
-                <circle cx="84" cy="218" r="7" class="diagram__dot--accent"/>
-                <circle cx="84" cy="218" r="16" fill="none" class="diagram__ring"/>
+                <circle cx="84" cy="218" r="7" class="diagram__dot--accent" />
+                <circle cx="84" cy="218" r="16" fill="none" class="diagram__ring" />
                 <text x="84" y="256" text-anchor="middle" class="diagram__label">Lương Sơn</text>
                 <text x="84" y="274" text-anchor="middle" class="diagram__sub">Sanctuary Store</text>
               </g>
               <g>
-                <circle cx="242" cy="166" r="5.5" class="diagram__dot"/>
+                <circle cx="242" cy="166" r="5.5" class="diagram__dot" />
                 <text x="242" y="138" text-anchor="middle" class="diagram__label">Staging</text>
                 <text x="242" y="153" text-anchor="middle" class="diagram__sub">Rice &amp; Water</text>
               </g>
               <g>
-                <circle cx="398" cy="186" r="5.5" class="diagram__dot"/>
+                <circle cx="398" cy="186" r="5.5" class="diagram__dot" />
                 <text x="398" y="220" text-anchor="middle" class="diagram__label">Convoy</text>
                 <text x="398" y="236" text-anchor="middle" class="diagram__sub">Direct Dispatch</text>
               </g>
               <g>
-                <circle cx="554" cy="114" r="7" class="diagram__dot--accent"/>
-                <circle cx="554" cy="114" r="16" fill="none" class="diagram__ring"/>
+                <circle cx="554" cy="114" r="7" class="diagram__dot--accent" />
+                <circle cx="554" cy="114" r="16" fill="none" class="diagram__ring" />
                 <text x="554" y="78" text-anchor="middle" class="diagram__label">Commune Hand-Off</text>
                 <text x="554" y="94" text-anchor="middle" class="diagram__sub">Public Record</text>
               </g>
-              <line x1="36" y1="48" x2="108" y2="48" class="diagram__hair"/>
+              <line x1="36" y1="48" x2="108" y2="48" class="diagram__hair" />
               <text x="36" y="36" class="diagram__kicker">DIRECT RELIEF ARCHITECTURE</text>
             </svg>
-            <figcaption class="story-plate__caption">
+            <figcaption
+              class="flex flex-wrap items-baseline justify-between gap-2 mt-3 text-sm leading-snug text-muted">
               <span>Zero intermediary distribution from sanctuary staging to mountain commune hand-off.</span>
-              <span class="folio-stamp">Route 04</span>
+              <span class="font-mono text-xs uppercase tracking-[0.1em] tabular-nums">Route 04</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
       <!-- Screen 06: Sample Programs IV & V — Everyday Community Care -->
-      <section id="pathway-4" class="story-screen story-screen--linen" data-screen aria-labelledby="p45-heading">
-        <div class="screen-frame">
-          <div class="screen-intro">
-            <p class="folio-stamp" data-anim="rise" style="--step: 0">Sample Community Pathways</p>
-            <h2 id="p45-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+      <section id="pathway-4"
+        class="story-screen min-h-[calc(100dvh-4.5rem)] grid content-center bg-paper-2 border-b border-rule px-4 sm:px-8 lg:px-14 xl:pr-24 py-16 lg:py-24"
+        data-screen aria-labelledby="p45-heading">
+        <div class="w-full max-w-6xl mx-auto">
+          <div class="max-w-[62ch] mb-10 lg:mb-14">
+            <p class="font-mono text-xs uppercase tracking-[0.1em] text-muted tabular-nums mb-2" data-anim="rise"
+              style="--step: 0">
+              Sample Community Pathways
+            </p>
+            <h2 id="p45-heading"
+              class="font-display font-bold not-italic text-[length:clamp(1.85rem,2.4vw+1rem,2.75rem)] leading-[1.14] tracking-[-0.02em] text-ink [overflow-wrap:anywhere] min-w-0"
+              data-anim="rise" style="--step: 1">
               Sustaining daily life between seasons
             </h2>
           </div>
 
-          <div class="dual-pathways">
-            <div class="dual-pathway" data-anim="rise" style="--step: 2">
-              <p class="pathway-index">IV</p>
-              <h3 class="pathway-subhead">Community Vegetarian Kitchen</h3>
-              <p class="pathway-scope">Lunar Calendar &middot; Northern Nha Trang &amp; Hospital Wards</p>
-              <span class="story-rule" data-anim="rule" style="--step: 3" aria-hidden="true"></span>
-              <p class="chronicle__prose">
-                On the first and fifteenth days of each lunar month, volunteers gather before sunrise in the monastic kitchen to cook fragrant vegetarian meals&mdash;steamed rice, braised tofu, and seasonal greens&mdash;shared freely without forms or questions with hospital caregivers, street vendors, and solitary elders.
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] gap-12 lg:gap-16">
+            <div class="min-w-0" data-anim="rise" style="--step: 2">
+              <p class="font-display font-bold not-italic text-xl tracking-[0.14em] text-accent">IV</p>
+              <h3
+                class="font-display font-bold not-italic text-[length:clamp(1.5rem,1.8vw+0.9rem,2.1rem)] leading-[1.18] text-ink mt-1.5 [overflow-wrap:anywhere]">
+                Community Vegetarian Kitchen
+              </h3>
+              <p class="text-sm text-muted tracking-wide mt-2">
+                Lunar Calendar &middot; Northern Nha Trang &amp; Hospital Wards
               </p>
-              <div class="screen-actions">
+              <span class="block w-14 h-px bg-accent my-5" data-anim="rule" style="--step: 3" aria-hidden="true"></span>
+              <p class="text-[1.0625rem] leading-[1.74] text-ink-2">
+                On the first and fifteenth days of each lunar month, volunteers gather before sunrise in the monastic
+                kitchen to cook fragrant vegetarian meals&mdash;steamed rice, braised tofu, and seasonal
+                greens&mdash;shared freely without forms or questions with hospital caregivers, street vendors, and
+                solitary elders.
+              </p>
+              <div class="mt-7">
                 <button
-                  class="cta-chip"
-                  type="button"
-                  command="show-modal"
-                  commandfor="donate-dialog"
-                  data-open-donate
-                  data-program="Community Vegetarian Kitchen"
-                >
+                  class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xs border border-rule-2 bg-transparent text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper active:translate-y-px"
+                  type="button" command="show-modal" commandfor="donate-dialog" data-open-donate
+                  data-program="Community Vegetarian Kitchen">
                   Support this program &rarr;
                 </button>
               </div>
             </div>
 
-            <div class="dual-pathway dual-pathway--second" data-anim="rise" style="--step: 3">
-              <p class="pathway-index">V</p>
-              <h3 class="pathway-subhead">Clean Water &amp; Home Repair Circle</h3>
-              <p class="pathway-scope">Dry-Season Preparation &middot; Vĩnh Lương &amp; Neighbouring Communes</p>
-              <span class="story-rule" data-anim="rule" style="--step: 4" aria-hidden="true"></span>
-              <p class="chronicle__prose">
-                Before the coastal monsoon returns, local carpenters and benefactors join the sanctuary to patch leaking corrugated roofs, install ceramic drinking-water filters, and replace unsafe wiring for widowed elders and households unable to maintain their dwellings alone.
+            <div class="min-w-0 lg:pl-14 lg:border-l lg:border-rule" data-anim="rise" style="--step: 3">
+              <p class="font-display font-bold not-italic text-xl tracking-[0.14em] text-accent">V</p>
+              <h3
+                class="font-display font-bold not-italic text-[length:clamp(1.5rem,1.8vw+0.9rem,2.1rem)] leading-[1.18] text-ink mt-1.5 [overflow-wrap:anywhere]">
+                Clean Water &amp; Home Repair Circle
+              </h3>
+              <p class="text-sm text-muted tracking-wide mt-2">
+                Dry-Season Preparation &middot; Vĩnh Lương &amp; Neighbouring Communes
               </p>
-              <div class="screen-actions">
+              <span class="block w-14 h-px bg-accent my-5" data-anim="rule" style="--step: 4" aria-hidden="true"></span>
+              <p class="text-[1.0625rem] leading-[1.74] text-ink-2">
+                Before the coastal monsoon returns, local carpenters and benefactors join the sanctuary to patch leaking
+                corrugated roofs, install ceramic drinking-water filters, and replace unsafe wiring for widowed elders
+                and households unable to maintain their dwellings alone.
+              </p>
+              <div class="mt-7">
                 <button
-                  class="cta-chip"
-                  type="button"
-                  command="show-modal"
-                  commandfor="donate-dialog"
-                  data-open-donate
-                  data-program="Clean Water &amp; Home Repair Circle"
-                >
+                  class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xs border border-rule-2 bg-transparent text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper active:translate-y-px"
+                  type="button" command="show-modal" commandfor="donate-dialog" data-open-donate
+                  data-program="Clean Water &amp; Home Repair Circle">
                   Support this program &rarr;
                 </button>
               </div>
@@ -382,88 +613,138 @@
         </div>
       </section>
 
-      <!-- Screen 07: Charter — T3 Single Huge Quote Room of Stillness -->
-      <section id="charter" class="story-screen story-screen--paper" data-screen aria-labelledby="charter-heading">
-        <div class="proof-room">
-          <h2 id="charter-heading" class="visually-hidden">Charter of compassionate service</h2>
+      <!-- Screen 07: Charter — Full-Screen T3 Single Huge Quote Room -->
+      <section id="charter"
+        class="story-screen min-h-[calc(100dvh-4.5rem)] grid content-center bg-paper border-b border-rule px-4 sm:px-8 lg:px-14 xl:pr-24 py-16 lg:py-24"
+        data-screen aria-labelledby="charter-heading">
+        <div class="w-full max-w-[58ch] mx-auto text-center">
+          <h2 id="charter-heading" class="sr-only">Charter of compassionate service</h2>
 
-          <p class="folio-stamp" data-anim="rise" style="--step: 0">Founding Charter</p>
+          <p class="font-mono text-xs uppercase tracking-[0.1em] text-muted tabular-nums mb-6" data-anim="rise"
+            style="--step: 0">
+            Founding Charter
+          </p>
 
-          <figure class="proof-room__stage" aria-live="polite" data-anim="rise" style="--step: 1">
-            <blockquote class="proof-room__quote" data-charter-quote>
-              &ldquo;True generosity does not place the giver above the recipient. When we hand over rice, medicine, or a child&rsquo;s schoolbook, we receive the privilege of walking beside our neighbours in dignity.&rdquo;
+          <figure aria-live="polite" data-anim="rise" style="--step: 1">
+            <blockquote
+              class="font-display font-normal not-italic text-[length:clamp(1.6rem,2.4vw+0.9rem,2.45rem)] leading-[1.34] text-ink mb-8 [overflow-wrap:anywhere]"
+              data-charter-quote>
+              &ldquo;True generosity does not place the giver above the recipient. When we hand over rice, medicine, or
+              a child&rsquo;s schoolbook, we receive the privilege of walking beside our neighbours in dignity.&rdquo;
             </blockquote>
-            <figcaption class="proof-room__meta">
-              <span class="proof-room__pillar" data-charter-pillar>Principle I &mdash; Dāna (Unconditional Generosity)</span>
-              <span class="proof-room__source" data-charter-source>Founding Stewardship Charter &middot; Phật Đảnh Bảo Vương Trust</span>
+            <figcaption class="flex flex-col items-center gap-1">
+              <span class="text-sm font-medium uppercase tracking-[0.08em] text-accent" data-charter-pillar>
+                Principle I &mdash; Dāna (Unconditional Generosity)
+              </span>
+              <span class="text-sm text-muted" data-charter-source>
+                Founding Stewardship Charter &middot; Phật Đảnh Bảo Vương Trust
+              </span>
             </figcaption>
           </figure>
 
-          <div class="proof-room__controls" aria-label="Browse charter principles" data-anim="rise" style="--step: 2">
-            <button type="button" class="btn btn--outline" data-charter-prev aria-label="Previous principle">&larr; Previous</button>
-            <span class="ledger-num tnum" data-charter-counter>01 / 03</span>
-            <button type="button" class="btn btn--outline" data-charter-next aria-label="Next principle">Next &rarr;</button>
+          <div class="flex flex-wrap items-center justify-center gap-4 mt-10" aria-label="Browse charter principles"
+            data-anim="rise" style="--step: 2">
+            <button type="button"
+              class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xs border border-rule-2 bg-transparent text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper-2 active:translate-y-px"
+              data-charter-prev aria-label="Previous principle">
+              &larr; Previous
+            </button>
+            <span class="font-mono text-sm tracking-[0.06em] text-ink tabular-nums" data-charter-counter>01 / 03</span>
+            <button type="button"
+              class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xs border border-rule-2 bg-transparent text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper-2 active:translate-y-px"
+              data-charter-next aria-label="Next principle">
+              Next &rarr;
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- Screen 08: The Public Record — F3 Honest Stewardship Ledger -->
-      <section id="ledger" class="story-screen story-screen--linen" data-screen aria-labelledby="ledger-heading">
-        <div class="screen-frame screen-frame--prose">
-          <p class="folio-stamp" data-anim="rise" style="--step: 0">Transparency</p>
-          <h2 id="ledger-heading" class="chapter-head" data-anim="rise" style="--step: 1">The public record</h2>
-          <p class="chronicle__prose" data-anim="rise" style="--step: 1">
-            Integrity in charitable stewardship begins with refusing to invent numbers. Verified seasonal totals are published directly from the Trust Council&rsquo;s field logs&mdash;never estimated for appearance.
+      <!-- Screen 08: The Public Record — Full-Screen Honest Ledger & Spec Sheet -->
+      <section id="ledger"
+        class="story-screen min-h-[calc(100dvh-4.5rem)] grid content-center bg-paper-2 border-b border-rule px-4 sm:px-8 lg:px-14 xl:pr-24 py-16 lg:py-24"
+        data-screen aria-labelledby="ledger-heading">
+        <div class="w-full max-w-[66ch] lg:ml-[clamp(0rem,8vw,8.5rem)]">
+          <p class="font-mono text-xs uppercase tracking-[0.1em] text-muted tabular-nums mb-2" data-anim="rise"
+            style="--step: 0">
+            Transparency
+          </p>
+          <h2 id="ledger-heading"
+            class="font-display font-bold not-italic text-[length:clamp(1.85rem,2.4vw+1rem,2.75rem)] leading-[1.14] tracking-[-0.02em] text-ink [overflow-wrap:anywhere] min-w-0"
+            data-anim="rise" style="--step: 1">
+            The public record
+          </h2>
+          <p class="text-[1.0625rem] leading-[1.72] text-ink-2 mt-4 max-w-[60ch]" data-anim="rise" style="--step: 1">
+            Integrity in charitable stewardship begins with refusing to invent numbers. Verified seasonal totals are
+            published directly from the Trust Council&rsquo;s field logs&mdash;never estimated for appearance.
           </p>
 
-          <dl class="ledger-strip tnum" data-anim="rise" style="--step: 2">
-            <div class="ledger-strip__cell">
-              <dt class="ledger-strip__label">Direct disbursements</dt>
-              <dd class="ledger-strip__val ledger-num" aria-label="Pending verified figure">&mdash;</dd>
-              <dd class="ledger-strip__note">Pending Trust ledger release</dd>
+          <dl class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 my-8 py-6 border-y border-rule tabular-nums"
+            data-anim="rise" style="--step: 2">
+            <div class="flex flex-col gap-1">
+              <dt class="text-sm font-medium text-ink">Direct disbursements</dt>
+              <dd class="font-mono text-2xl leading-tight text-accent" aria-label="Pending verified figure">&mdash;</dd>
+              <dd class="text-xs text-muted">Pending Trust ledger release</dd>
             </div>
-            <div class="ledger-strip__cell">
-              <dt class="ledger-strip__label">Households reached</dt>
-              <dd class="ledger-strip__val ledger-num" aria-label="Pending verified figure">&mdash;</dd>
-              <dd class="ledger-strip__note">Verified per relief season</dd>
+            <div class="flex flex-col gap-1">
+              <dt class="text-sm font-medium text-ink">Households reached</dt>
+              <dd class="font-mono text-2xl leading-tight text-accent" aria-label="Pending verified figure">&mdash;</dd>
+              <dd class="text-xs text-muted">Verified per relief season</dd>
             </div>
-            <div class="ledger-strip__cell">
-              <dt class="ledger-strip__label">Scholar kits delivered</dt>
-              <dd class="ledger-strip__val ledger-num" aria-label="Pending verified figure">&mdash;</dd>
-              <dd class="ledger-strip__note">Pending annual count</dd>
+            <div class="flex flex-col gap-1">
+              <dt class="text-sm font-medium text-ink">Scholar kits delivered</dt>
+              <dd class="font-mono text-2xl leading-tight text-accent" aria-label="Pending verified figure">&mdash;</dd>
+              <dd class="text-xs text-muted">Pending annual count</dd>
             </div>
           </dl>
 
-          <div class="table-wrap" data-anim="rise" style="--step: 3">
-            <table class="spec-sheet tnum">
-              <caption class="visually-hidden">Phật Đảnh Bảo Vương Trust governance and verification standards</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Standard</th>
-                  <th scope="col">Commitment</th>
-                  <th scope="col">Verification</th>
+          <div class="w-full overflow-x-auto" data-anim="rise" style="--step: 3">
+            <table class="w-full border-collapse text-left text-sm tabular-nums">
+              <caption class="sr-only">Phật Đảnh Bảo Vương Trust governance and verification standards</caption>
+              <thead class="hidden sm:table-header-group">
+                <tr class="border-b-2 border-ink">
+                  <th scope="col" class="py-3 pr-4 text-xs font-medium uppercase tracking-[0.09em] text-muted">Standard
+                  </th>
+                  <th scope="col" class="py-3 pr-4 text-xs font-medium uppercase tracking-[0.09em] text-muted">
+                    Commitment</th>
+                  <th scope="col" class="py-3 text-xs font-medium uppercase tracking-[0.09em] text-muted">Verification
+                  </th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Sanctuary base</th>
-                  <td>Suối Ngang, Cát Lợi Hamlet, Vĩnh Lương, Nha Trang, Khánh Hòa</td>
-                  <td class="muted">In-person monastery reception</td>
+              <tbody class="divide-y divide-rule">
+                <tr class="block sm:table-row py-3 sm:py-0">
+                  <th scope="row"
+                    class="block sm:table-cell sm:py-3.5 sm:pr-5 font-medium text-ink sm:whitespace-nowrap align-top">
+                    Sanctuary base</th>
+                  <td class="block sm:table-cell sm:py-3.5 sm:pr-5 text-ink-2 align-top">Suối Ngang, Cát Lợi Hamlet,
+                    Vĩnh Lương, Nha Trang, Khánh Hòa</td>
+                  <td class="block sm:table-cell sm:py-3.5 text-muted align-top">In-person monastery reception</td>
                 </tr>
-                <tr>
-                  <th scope="row">Official dispatch</th>
-                  <td>Phật Đảnh Bảo Vương Trust &amp; Charity</td>
-                  <td class="muted">facebook.com/PhatDanhBaoVuongTrustandCharity</td>
+                <tr class="block sm:table-row py-3 sm:py-0">
+                  <th scope="row"
+                    class="block sm:table-cell sm:py-3.5 sm:pr-5 font-medium text-ink sm:whitespace-nowrap align-top">
+                    Official dispatch</th>
+                  <td class="block sm:table-cell sm:py-3.5 sm:pr-5 text-ink-2 align-top">Phật Đảnh Bảo Vương Trust &amp;
+                    Charity</td>
+                  <td class="block sm:table-cell sm:py-3.5 text-muted align-top [overflow-wrap:anywhere]">
+                    facebook.com/PhatDanhBaoVuongTrustandCharity</td>
                 </tr>
-                <tr>
-                  <th scope="row">Field delivery</th>
-                  <td>Hand-delivered by monastics &amp; vetted volunteers</td>
-                  <td class="muted">Commune logs &amp; field photographs</td>
+                <tr class="block sm:table-row py-3 sm:py-0">
+                  <th scope="row"
+                    class="block sm:table-cell sm:py-3.5 sm:pr-5 font-medium text-ink sm:whitespace-nowrap align-top">
+                    Field delivery</th>
+                  <td class="block sm:table-cell sm:py-3.5 sm:pr-5 text-ink-2 align-top">Hand-delivered by monastics
+                    &amp; vetted volunteers</td>
+                  <td class="block sm:table-cell sm:py-3.5 text-muted align-top">Commune logs &amp; field photographs
+                  </td>
                 </tr>
-                <tr>
-                  <th scope="row">Gift verification</th>
-                  <td>Account details confirmed directly before transfer</td>
-                  <td class="muted">Guards against third-party impersonation</td>
+                <tr class="block sm:table-row py-3 sm:py-0">
+                  <th scope="row"
+                    class="block sm:table-cell sm:py-3.5 sm:pr-5 font-medium text-ink sm:whitespace-nowrap align-top">
+                    Gift verification</th>
+                  <td class="block sm:table-cell sm:py-3.5 sm:pr-5 text-ink-2 align-top">Account details confirmed
+                    directly before transfer</td>
+                  <td class="block sm:table-cell sm:py-3.5 text-muted align-top">Guards against third-party
+                    impersonation</td>
                 </tr>
               </tbody>
             </table>
@@ -471,90 +752,90 @@
         </div>
       </section>
 
-      <!-- Screen 09: Walk Beside the Sanctuary — Primary Action & Inquiry Note -->
-      <section id="participate" class="story-screen story-screen--paper" data-screen aria-labelledby="participate-heading">
-        <div class="screen-frame screen-frame--split screen-frame--participate">
-          <div class="screen-copy">
-            <p class="folio-stamp" data-anim="rise" style="--step: 0">Participate</p>
-            <h2 id="participate-heading" class="chapter-head" data-anim="rise" style="--step: 1">
+      <!-- Screen 09: Walk Beside the Sanctuary — Primary Action & 8-State Form -->
+      <section id="participate"
+        class="story-screen min-h-[calc(100dvh-4.5rem)] grid content-center bg-paper border-b border-rule px-4 sm:px-8 lg:px-14 xl:pr-24 py-16 lg:py-24"
+        data-screen aria-labelledby="participate-heading">
+        <div
+          class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-start gap-10 lg:gap-16">
+          <div class="min-w-0">
+            <p class="font-mono text-xs uppercase tracking-[0.1em] text-muted tabular-nums mb-2" data-anim="rise"
+              style="--step: 0">
+              Participate
+            </p>
+            <h2 id="participate-heading"
+              class="font-display font-bold not-italic text-[length:clamp(1.85rem,2.4vw+1rem,2.75rem)] leading-[1.14] tracking-[-0.02em] text-ink [overflow-wrap:anywhere] min-w-0"
+              data-anim="rise" style="--step: 1">
               Walk beside the sanctuary
             </h2>
-            <span class="story-rule" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
-            <p class="chronicle__prose" data-anim="rise" style="--step: 2">
-              Whether you live abroad, volunteer along the central coast, or represent a community partner, every act of generosity begins with a verified conversation. Open our official giving guidance or leave a note for the stewards.
+            <span class="block w-16 h-px bg-accent my-6" data-anim="rule" style="--step: 2" aria-hidden="true"></span>
+            <p class="text-[1.0625rem] leading-[1.74] text-ink-2 max-w-[52ch]" data-anim="rise" style="--step: 2">
+              Whether you live abroad, volunteer along the central coast, or represent a community partner, every act of
+              generosity begins with a verified conversation. Open our official giving guidance or leave a note for the
+              stewards.
             </p>
 
-            <div class="screen-actions screen-actions--stack" data-anim="rise" style="--step: 3">
+            <div class="flex flex-col items-start gap-3 mt-8" data-anim="rise" style="--step: 3">
               <button
-                class="btn btn--accent"
-                type="button"
-                command="show-modal"
-                commandfor="donate-dialog"
-                data-open-donate
-              >
+                class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-xs border border-accent bg-accent text-accent-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-accent-hover hover:border-accent-hover active:translate-y-px"
+                type="button" command="show-modal" commandfor="donate-dialog" data-open-donate>
                 Support a program
               </button>
-              <a
-                class="text-action"
-                href="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a class="inline-flex items-center min-h-[44px] text-sm font-medium leading-none text-accent underline underline-offset-4 decoration-1 whitespace-nowrap transition-colors duration-200 hover:text-accent-hover"
+                href="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity" target="_blank"
+                rel="noopener noreferrer">
                 Read live dispatches on Facebook &#x2197;
               </a>
             </div>
           </div>
 
-          <div class="inquiry-block" aria-labelledby="inquire-heading" data-anim="rise" style="--step: 2">
-            <h3 id="inquire-heading" class="inquiry-block__title">Write to the stewards</h3>
-            <p class="inquiry-block__lede">
+          <div class="min-w-0 p-6 sm:p-8 bg-paper-2 border border-rule rounded-xs" aria-labelledby="inquire-heading"
+            data-anim="rise" style="--step: 2">
+            <h3 id="inquire-heading"
+              class="font-display font-bold not-italic text-2xl leading-tight text-ink mb-1.5 [overflow-wrap:anywhere]">
+              Write to the stewards
+            </h3>
+            <p class="text-sm text-muted mb-6">
               Request confirmed transfer instructions, join a packing day in Lương Sơn, or nominate a rural student.
             </p>
 
-            <form class="inquiry-form" novalidate data-inquiry-form>
-              <div class="inquiry-form__row">
-                <div class="field">
-                  <label class="field__label" for="v3-name">Full name</label>
-                  <div class="field__control">
+            <form class="flex flex-col gap-4" novalidate data-inquiry-form>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="field flex flex-col gap-1">
+                  <label class="text-sm font-medium text-ink" for="v3-name">Full name</label>
+                  <div class="relative flex items-center">
                     <input
-                      class="input"
-                      id="v3-name"
-                      name="name"
-                      type="text"
-                      autocomplete="name"
-                      placeholder="Minh Nguyen"
-                      required
-                      aria-describedby="v3-name-help"
-                    >
-                    <span class="field__glyph" aria-hidden="true"></span>
+                      class="input-field w-full min-h-[44px] pl-3 pr-9 py-2 border border-rule-2 rounded-xs bg-surface text-ink text-base placeholder:text-muted/85 outline-2 outline-transparent outline-offset-1 transition-colors duration-200 hover:bg-paper focus-visible:outline-focus focus-visible:border-ink-2 disabled:opacity-55 disabled:cursor-not-allowed"
+                      id="v3-name" name="name" type="text" autocomplete="name" placeholder="Minh Nguyen" required
+                      aria-describedby="v3-name-help">
+                    <span class="field__glyph absolute right-3 text-sm pointer-events-none leading-none"
+                      aria-hidden="true"></span>
                   </div>
-                  <p class="field__helper" id="v3-name-help">Used to address our reply.</p>
+                  <p class="field__helper min-h-[1lh] text-xs leading-snug text-muted" id="v3-name-help">Used to address
+                    our reply.</p>
                 </div>
 
-                <div class="field">
-                  <label class="field__label" for="v3-email">Email address</label>
-                  <div class="field__control">
+                <div class="field flex flex-col gap-1">
+                  <label class="text-sm font-medium text-ink" for="v3-email">Email address</label>
+                  <div class="relative flex items-center">
                     <input
-                      class="input"
-                      id="v3-email"
-                      name="email"
-                      type="email"
-                      inputmode="email"
-                      autocomplete="email"
-                      placeholder="name@domain.org"
-                      required
-                      aria-describedby="v3-email-help"
-                    >
-                    <span class="field__glyph" aria-hidden="true"></span>
+                      class="input-field w-full min-h-[44px] pl-3 pr-9 py-2 border border-rule-2 rounded-xs bg-surface text-ink text-base placeholder:text-muted/85 outline-2 outline-transparent outline-offset-1 transition-colors duration-200 hover:bg-paper focus-visible:outline-focus focus-visible:border-ink-2 disabled:opacity-55 disabled:cursor-not-allowed"
+                      id="v3-email" name="email" type="email" inputmode="email" autocomplete="email"
+                      placeholder="name@domain.org" required aria-describedby="v3-email-help">
+                    <span class="field__glyph absolute right-3 text-sm pointer-events-none leading-none"
+                      aria-hidden="true"></span>
                   </div>
-                  <p class="field__helper" id="v3-email-help">Personal reply only&mdash;no mailing lists.</p>
+                  <p class="field__helper min-h-[1lh] text-xs leading-snug text-muted" id="v3-email-help">Personal reply
+                    only&mdash;no mailing lists.</p>
                 </div>
               </div>
 
-              <div class="field">
-                <label class="field__label" for="v3-program">Pathway of interest</label>
-                <div class="field__control">
-                  <select class="input input--select" id="v3-program" name="topic" required aria-describedby="v3-program-help">
+              <div class="field flex flex-col gap-1">
+                <label class="text-sm font-medium text-ink" for="v3-program">Pathway of interest</label>
+                <div class="relative flex items-center">
+                  <select
+                    class="input-field w-full min-h-[44px] pl-3 pr-9 py-2 border border-rule-2 rounded-xs bg-surface text-ink text-base outline-2 outline-transparent outline-offset-1 transition-colors duration-200 hover:bg-paper focus-visible:outline-focus focus-visible:border-ink-2 disabled:opacity-55 disabled:cursor-not-allowed"
+                    id="v3-program" name="topic" required aria-describedby="v3-program-help">
                     <option value="">Select a pathway</option>
                     <option value="care">I &mdash; Sanctuary Care &amp; Medical Assistance</option>
                     <option value="scholars">II &mdash; Rural Scholars &amp; Study Verandas</option>
@@ -563,33 +844,34 @@
                     <option value="water">V &mdash; Clean Water &amp; Home Repair Circle</option>
                     <option value="general">General stewardship or institutional partnership</option>
                   </select>
-                  <span class="field__glyph" aria-hidden="true"></span>
+                  <span class="field__glyph absolute right-8 text-sm pointer-events-none leading-none"
+                    aria-hidden="true"></span>
                 </div>
-                <p class="field__helper" id="v3-program-help">Routes your note to the steward coordinating that program.</p>
+                <p class="field__helper min-h-[1lh] text-xs leading-snug text-muted" id="v3-program-help">Routes your
+                  note to the steward coordinating that program.</p>
               </div>
 
-              <div class="field">
-                <label class="field__label" for="v3-note">Note (optional)</label>
-                <div class="field__control">
-                  <textarea
-                    class="input input--textarea"
-                    id="v3-note"
-                    name="message"
-                    rows="3"
-                    placeholder="Timing, questions, or how you would like to participate"
-                    aria-describedby="v3-note-help"
-                  ></textarea>
-                </div>
-                <p class="field__helper" id="v3-note-help">Mention your time zone if writing from outside Vietnam.</p>
+              <div class="field flex flex-col gap-1">
+                <label class="text-sm font-medium text-ink" for="v3-note">Note (optional)</label>
+                <textarea
+                  class="input-field w-full min-h-[5.5rem] px-3 py-2 border border-rule-2 rounded-xs bg-surface text-ink text-base placeholder:text-muted/85 resize-y outline-2 outline-transparent outline-offset-1 transition-colors duration-200 hover:bg-paper focus-visible:outline-focus focus-visible:border-ink-2 disabled:opacity-55 disabled:cursor-not-allowed"
+                  id="v3-note" name="message" rows="3"
+                  placeholder="Timing, questions, or how you would like to participate"
+                  aria-describedby="v3-note-help"></textarea>
+                <p class="field__helper min-h-[1lh] text-xs leading-snug text-muted" id="v3-note-help">Mention your time
+                  zone if writing from outside Vietnam.</p>
               </div>
 
-              <div class="form-actions">
-                <button class="btn btn--outline" type="submit" data-submit-btn>
+              <div class="pt-1">
+                <button
+                  class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xs border border-rule-2 bg-transparent text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper active:translate-y-px disabled:opacity-50 disabled:cursor-not-allowed"
+                  type="submit" data-submit-btn>
                   <span class="btn__label">Send note to council</span>
                 </button>
               </div>
 
-              <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+              <div class="min-h-[1.4em] text-sm text-ink data-[tone=success]:text-success data-[tone=error]:text-error"
+                role="status" aria-live="polite" data-form-status></div>
             </form>
           </div>
         </div>
@@ -599,103 +881,100 @@
   </main>
 
   <!-- Ft6 Letter Close Footer -->
-  <footer class="foot-letter" data-screen>
-    <div class="screen-frame screen-frame--prose">
-      <p class="foot-letter__close" data-anim="rise" style="--step: 0">
+  <footer class="foot-letter bg-paper-3 text-ink px-4 sm:px-8 lg:px-14 py-16 lg:py-24" data-screen>
+    <div class="w-full max-w-[62ch] lg:ml-[clamp(0rem,8vw,8.5rem)]">
+      <p class="font-display font-normal not-italic text-2xl leading-snug text-ink mb-4" data-anim="rise"
+        style="--step: 0">
         With quiet gratitude,<br>
-        <span class="foot-letter__sign" lang="vi">&mdash; The Stewardship Council, Phật Đảnh Bảo Vương Trust &amp; Charity</span>
+        <span class="inline-block mt-1 font-bold not-italic" lang="vi">&mdash; The Stewardship Council, Phật Đảnh Bảo
+          Vương Trust &amp; Charity</span>
       </p>
 
-      <p class="foot-letter__place" data-anim="rise" style="--step: 1">
+      <p class="text-sm text-ink-2 mb-6" data-anim="rise" style="--step: 1">
         Suối Ngang, Cát Lợi Hamlet, Vĩnh Lương, Nha Trang, Khánh Hòa, Vietnam
       </p>
 
-      <p class="foot-letter__ps" data-anim="rise" style="--step: 1">
+      <p class="text-sm leading-relaxed text-muted mb-8 max-w-[58ch]" data-anim="rise" style="--step: 1">
         P.S. &mdash; Direct verification protects every offering. Always confirm transfer instructions through our
-        <a
-          class="foot__inline-link"
-          href="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity"
-          target="_blank"
-          rel="noopener noreferrer"
-        >official Facebook channel</a>
+        <a class="text-accent underline underline-offset-4 transition-colors duration-200 hover:text-accent-hover"
+          href="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity" target="_blank"
+          rel="noopener noreferrer">official Facebook channel</a>
         or in person at the sanctuary.
       </p>
 
-      <div class="foot-letter__utility" data-anim="rise" style="--step: 2">
-        <a class="foot__link" href="#pathway-1">Five Pathways</a>
-        <a class="foot__link" href="#ledger">Public Record</a>
-        <a class="foot__link" href="#top">Return to top &uarr;</a>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-rule" data-anim="rise"
+        style="--step: 2">
+        <a class="inline-flex items-center min-h-[44px] text-sm leading-none text-ink-2 whitespace-nowrap no-underline transition-colors duration-200 hover:text-accent"
+          href="#pathway-1">Five Pathways</a>
+        <a class="inline-flex items-center min-h-[44px] text-sm leading-none text-ink-2 whitespace-nowrap no-underline transition-colors duration-200 hover:text-accent"
+          href="#ledger">Public Record</a>
+        <a class="inline-flex items-center min-h-[44px] text-sm leading-none text-ink-2 whitespace-nowrap no-underline transition-colors duration-200 hover:text-accent"
+          href="#top">Return to top &uarr;</a>
       </div>
     </div>
   </footer>
 
   <!-- Native Modal Dialog: Verified Donation Guidance -->
-  <dialog id="donate-dialog" class="donate-dialog" closedby="any" aria-labelledby="donate-dialog-title">
-    <div class="donate-dialog__inner">
-      <div class="donate-dialog__head">
-        <h2 id="donate-dialog-title" class="donate-dialog__title">Support with verified stewardship</h2>
+  <dialog id="donate-dialog"
+    class="donate-dialog w-[min(calc(100%-2rem),36rem)] p-0 border border-rule-2 rounded-xs bg-surface text-ink overflow-y-auto"
+    closedby="any" aria-labelledby="donate-dialog-title">
+    <div class="p-6 sm:p-10">
+      <div class="flex items-start justify-between gap-4 mb-2">
+        <h2 id="donate-dialog-title"
+          class="font-display font-bold not-italic text-2xl sm:text-3xl leading-tight text-ink [overflow-wrap:anywhere] min-w-0">
+          Support with verified stewardship
+        </h2>
         <button
-          class="icon-close"
-          type="button"
-          command="close"
-          commandfor="donate-dialog"
-          data-close-donate
-          aria-label="Close donation guidance"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <line x1="5" y1="5" x2="19" y2="19"/>
-            <line x1="19" y1="5" x2="5" y2="19"/>
+          class="inline-grid place-items-center w-11 h-11 shrink-0 -mt-2 -mr-2 rounded-xs border border-transparent bg-transparent text-muted cursor-pointer transition-colors duration-200 hover:bg-paper-2"
+          type="button" command="close" commandfor="donate-dialog" data-close-donate
+          aria-label="Close donation guidance">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
           </svg>
         </button>
       </div>
 
-      <p class="donate-dialog__program" data-dialog-program>General Charitable Fund</p>
+      <p class="text-sm font-medium text-accent tracking-wide mb-4" data-dialog-program>General Charitable Fund</p>
 
-      <p class="donate-dialog__copy">
-        To protect benefactors from fraudulent accounts, Phật Đảnh Bảo Vương Trust &amp; Charity confirms official transfer details exclusively through its verified Facebook page and in-person sanctuary reception in Lương Sơn, Nha Trang.
+      <p class="text-base leading-relaxed text-ink-2 mb-6">
+        To protect benefactors from fraudulent accounts, Phật Đảnh Bảo Vương Trust &amp; Charity confirms official
+        transfer details exclusively through its verified Facebook page and in-person sanctuary reception in Lương Sơn,
+        Nha Trang.
       </p>
 
-      <dl class="donate-dialog__facts">
-        <div class="donate-dialog__fact">
-          <dt>Official online channel</dt>
-          <dd>facebook.com/PhatDanhBaoVuongTrustandCharity</dd>
+      <dl class="flex flex-col gap-3 py-4 mb-7 border-y border-rule">
+        <div>
+          <dt class="text-xs uppercase tracking-[0.08em] text-muted">Official online channel</dt>
+          <dd class="text-sm text-ink mt-0.5 [overflow-wrap:anywhere]">facebook.com/PhatDanhBaoVuongTrustandCharity</dd>
         </div>
-        <div class="donate-dialog__fact">
-          <dt>Sanctuary reception</dt>
-          <dd>Suối Ngang, Cát Lợi, Vĩnh Lương, Nha Trang, Khánh Hòa</dd>
+        <div>
+          <dt class="text-xs uppercase tracking-[0.08em] text-muted">Sanctuary reception</dt>
+          <dd class="text-sm text-ink mt-0.5">Suối Ngang, Cát Lợi, Vĩnh Lương, Nha Trang, Khánh Hòa</dd>
         </div>
-        <div class="donate-dialog__fact">
-          <dt>In-kind offerings</dt>
-          <dd>Dry rice, cotton blankets, school notebooks, medical essentials</dd>
+        <div>
+          <dt class="text-xs uppercase tracking-[0.08em] text-muted">In-kind offerings</dt>
+          <dd class="text-sm text-ink mt-0.5">Dry rice, cotton blankets, school notebooks, medical essentials</dd>
         </div>
       </dl>
 
-      <div class="donate-dialog__actions">
-        <a
-          class="btn btn--accent"
-          href="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity"
-          target="_blank"
-          rel="noopener noreferrer"
-          autofocus
-        >
+      <div class="flex flex-wrap items-center gap-3">
+        <a class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xs border border-accent bg-accent text-accent-ink text-sm font-medium leading-none whitespace-nowrap no-underline transition-colors duration-200 hover:bg-accent-hover hover:border-accent-hover active:translate-y-px"
+          href="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity" target="_blank" rel="noopener noreferrer"
+          autofocus>
           Open official Facebook &#x2197;
         </a>
 
         <button
-          class="btn btn--outline copy-btn"
-          type="button"
-          data-copy-url="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity"
-        >
+          class="copy-btn inline-flex items-center justify-center min-h-[44px] px-4 rounded-xs border border-rule-2 bg-transparent text-ink text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper-2 active:translate-y-px"
+          type="button" data-copy-url="https://www.facebook.com/PhatDanhBaoVuongTrustandCharity">
           <span class="copy-btn__label">Copy official link</span>
         </button>
 
         <button
-          class="btn btn--ghost"
-          type="button"
-          command="close"
-          commandfor="donate-dialog"
-          data-close-donate
-        >
+          class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xs border border-transparent bg-transparent text-muted text-sm font-medium leading-none whitespace-nowrap cursor-pointer transition-colors duration-200 hover:bg-paper-2 active:translate-y-px"
+          type="button" command="close" commandfor="donate-dialog" data-close-donate>
           Close
         </button>
       </div>
@@ -704,4 +983,5 @@
 
   <script src="main-v3.js" defer></script>
 </body>
+
 </html>

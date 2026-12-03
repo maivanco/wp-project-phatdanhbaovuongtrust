@@ -201,7 +201,7 @@ a {
   min-inline-size: 0;
 }
 
-.masthead__row > * {
+.masthead__row>* {
   flex-shrink: 0;
 }
 
@@ -540,7 +540,361 @@ a {
 }
 
 /* ==========================================================================
-   Section 1: Hero — H2 Split Diptych (fits 13" laptop fold, asymmetric padding)
+   Section 1: Full-Bleed Editorial Hero Carousel (Native Scroll-Snap + Looping)
+   ========================================================================== */
+.hero-carousel {
+  position: relative;
+  background-color: var(--color-ink);
+  color: var(--color-hero-ink);
+  border-block-end: var(--rule-hair) solid var(--color-rule);
+  overflow: hidden;
+}
+
+.hero-carousel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+}
+
+.hero-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-carousel__track:focus-visible {
+  outline: 2px solid var(--color-hero-accent);
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-carousel__track {
+    scroll-behavior: smooth;
+  }
+}
+
+.hero-carousel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  inline-size: 100%;
+  min-block-size: clamp(32rem, 74dvh, 46rem);
+  display: flex;
+  align-items: flex-end;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+@media (min-width: 60rem) {
+  .hero-carousel__slide {
+    align-items: center;
+  }
+}
+
+/* Endless looping via CSS order parking (--children-count set only when sibling-count() is absent) */
+.hero-carousel__track> :first-child {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+}
+
+.hero-carousel__track> :last-child {
+  order: calc(-1 * clamp(0, 2 - var(--current), 1));
+}
+
+.hero-carousel__img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-carousel__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top,
+      var(--color-scrim-strong) 0%,
+      var(--color-scrim-mid) 54%,
+      var(--color-scrim-soft) 100%);
+}
+
+@media (min-width: 60rem) {
+  .hero-carousel__scrim {
+    background:
+      linear-gradient(to right,
+        var(--color-scrim-strong) 0%,
+        var(--color-scrim-mid) 58%,
+        var(--color-scrim-soft) 100%),
+      linear-gradient(to top,
+        var(--color-scrim-strong) 0%,
+        transparent 44%);
+  }
+}
+
+.hero-carousel__content {
+  position: relative;
+  z-index: var(--z-raised);
+  inline-size: 100%;
+  padding-block: var(--space-2xl) calc(var(--space-2xl) + var(--space-lg));
+}
+
+@media (min-width: 60rem) {
+  .hero-carousel__content {
+    padding-block: var(--space-2xl);
+    padding-inline: calc(var(--page-gutter) + 3.5rem);
+  }
+}
+
+.hero-carousel__copy {
+  display: grid;
+  gap: var(--space-md);
+  max-inline-size: 56ch;
+  min-inline-size: 0;
+}
+
+.hero-carousel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-hero-muted);
+}
+
+.hero-carousel__meta .plate-stamp {
+  color: var(--color-hero-muted);
+}
+
+.hero-carousel__display {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--text-display);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--color-hero-ink);
+  max-inline-size: 15ch;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+
+.hero-carousel__rule {
+  display: block;
+  inline-size: 4rem;
+  block-size: var(--rule-hair);
+  background-color: var(--color-hero-accent);
+}
+
+.hero-carousel__lede {
+  font-size: clamp(1.0625rem, 1vw + 0.85rem, 1.25rem);
+  line-height: 1.56;
+  color: var(--color-hero-ink);
+  max-inline-size: 48ch;
+}
+
+.hero-carousel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  padding-block-start: var(--space-xs);
+}
+
+.btn--paper {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border-color: var(--color-paper);
+}
+
+@media (hover: hover) {
+  .btn--paper:hover:not(:disabled) {
+    background-color: var(--color-paper-2);
+    border-color: var(--color-paper-2);
+  }
+}
+
+.hero-carousel__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-hero-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .hero-carousel__link:hover {
+    color: var(--color-hero-accent);
+  }
+}
+
+.hero-carousel__link:focus-visible,
+.hero-carousel__control:focus-visible,
+.hero-carousel__marker:focus-visible,
+.btn--paper:focus-visible {
+  outline: 2px solid var(--color-hero-accent);
+  outline-offset: 3px;
+}
+
+/* Previous / Next Controls (DOM order before track) */
+.hero-carousel__controls {
+  pointer-events: none;
+  position: absolute;
+  inset-inline-end: var(--page-gutter);
+  inset-block-end: var(--space-md);
+  z-index: calc(var(--z-raised) + 10);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+@media (min-width: 60rem) {
+  .hero-carousel__controls {
+    inset-inline: 0;
+    inset-block-end: auto;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    justify-content: space-between;
+    padding-inline: var(--space-lg);
+  }
+}
+
+.hero-carousel__control {
+  pointer-events: auto;
+  touch-action: manipulation;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: var(--rule-hair) solid var(--color-hero-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-hero-control);
+  color: var(--color-hero-ink);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .hero-carousel__control:hover:not(:disabled) {
+    background-color: var(--color-ink);
+    border-color: var(--color-hero-ink);
+  }
+}
+
+.hero-carousel__control:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.hero-carousel__control:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Bottom Marker Navigation & Counter Bar */
+.hero-carousel__bar {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: var(--space-md);
+  z-index: calc(var(--z-raised) + 10);
+}
+
+.hero-carousel__bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+@media (min-width: 60rem) {
+  .hero-carousel__bar-inner {
+    padding-inline: calc(var(--page-gutter) + 3.5rem);
+  }
+}
+
+.hero-carousel__markers {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.hero-carousel__marker {
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: var(--space-2xs);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Active marker conveys state via BOTH width/thickness AND color (WCAG 1.4.1) */
+.hero-carousel__marker-bar {
+  display: block;
+  inline-size: 1.25rem;
+  block-size: 2px;
+  background-color: var(--color-hero-border);
+  transition:
+    transform var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .hero-carousel__marker:hover .hero-carousel__marker-bar {
+    background-color: var(--color-hero-ink);
+  }
+}
+
+.hero-carousel__marker[aria-current="true"] .hero-carousel__marker-bar {
+  background-color: var(--color-hero-accent);
+  transform: scaleX(1.75) scaleY(1.75);
+}
+
+.hero-carousel__counter {
+  display: none;
+  color: var(--color-hero-muted);
+}
+
+@media (min-width: 60rem) {
+  .hero-carousel__counter {
+    display: inline-block;
+  }
+}
+
+/* Subtle entrance transition for active slide copy */
+@media (prefers-reduced-motion: no-preference) {
+  .has-carousel-motion .hero-carousel__slide [data-slide-anim] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 520ms var(--ease-out),
+      transform 520ms var(--ease-out);
+    transition-delay: calc(var(--step, 0) * 85ms);
+  }
+
+  .has-carousel-motion .hero-carousel__slide[data-active="true"] [data-slide-anim] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Section 1: Hero — H2 Split Diptych (kept for compatibility)
    ========================================================================== */
 .hero {
   display: grid;
@@ -682,6 +1036,10 @@ a {
 
 .section--programs {
   border-block-start: var(--rule-hair) solid var(--color-rule);
+}
+
+.hero-carousel+.section--programs {
+  border-block-start: 0;
 }
 
 .section--charter {
@@ -1594,7 +1952,16 @@ a {
 
   .btn,
   .input,
-  .donate-dialog {
+  .donate-dialog,
+  .hero-carousel__control {
     border: 1px solid ButtonText;
+  }
+
+  .hero-carousel__marker-bar {
+    background-color: ButtonText;
+  }
+
+  .hero-carousel__marker[aria-current="true"] .hero-carousel__marker-bar {
+    background-color: Highlight;
   }
 }
